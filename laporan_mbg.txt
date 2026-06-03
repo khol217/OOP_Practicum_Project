@@ -1,0 +1,4 @@
+===== LAPORAN MBG =====
+2026-05-20 08:00:00 | SD Negeri 1 Wonosari | Nasi Ayam Teriyaki | 120 | SELESAI
+2026-05-20 09:00:00 | SMP Negeri 2 Playen | Nasi Telur Balado | 98 | SELESAI
+2026-05-21 10:00:00 | SMP Negeri 1 Semanu | Bubur Kacang Hijau | 223 | PENDING
