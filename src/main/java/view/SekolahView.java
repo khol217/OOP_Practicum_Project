@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package view;
 
 import controller.SekolahController;
@@ -18,113 +14,50 @@ import java.util.List;
 
 public class SekolahView extends JFrame {
 
-    //---------------------------------
-    // CONTROLLER
-    //---------------------------------
-
-    private SekolahController controller =
-            new SekolahController();
-
-
+    private SekolahController controller = new SekolahController();
 
     //---------------------------------
     // COMPONENT
     //---------------------------------
+    private JLabel lblId = new JLabel("ID");
+    private JLabel lblNama = new JLabel("Nama Sekolah");
+    private JLabel lblAlamat = new JLabel("Alamat");
+    private JLabel lblKecamatan = new JLabel("Kecamatan");
+    private JLabel lblPJ = new JLabel("Penanggung Jawab");
 
-    JLabel lblId =
-            new JLabel("ID");
+    private JTextField txtId = new JTextField();
+    private JTextField txtNama = new JTextField();
+    private JTextArea txtAlamat = new JTextArea();
+    private JTextField txtKecamatan = new JTextField();
+    private JTextField txtPJ = new JTextField();
 
-    JLabel lblNama =
-            new JLabel("Nama Sekolah");
+    private JButton btnTambah = new JButton("Tambah");
+    private JButton btnUpdate = new JButton("Update");
+    private JButton btnDelete = new JButton("Delete");
+    private JButton btnCari = new JButton("Cari");
+    private JButton btnClear = new JButton("Clear");
 
-    JLabel lblAlamat =
-            new JLabel("Alamat");
-
-    JLabel lblKecamatan =
-            new JLabel("Kecamatan");
-
-    JLabel lblPJ =
-            new JLabel("Penanggung Jawab");
-
-
-
-    JTextField txtId =
-            new JTextField();
-
-    JTextField txtNama =
-            new JTextField();
-
-    JTextArea txtAlamat =
-            new JTextArea();
-
-    JTextField txtKecamatan =
-            new JTextField();
-
-    JTextField txtPJ =
-            new JTextField();
-
-
-
-    JButton btnTambah =
-            new JButton("Tambah");
-
-    JButton btnUpdate =
-            new JButton("Update");
-
-    JButton btnDelete =
-            new JButton("Delete");
-
-    JButton btnCari =
-            new JButton("Cari");
-
-    JButton btnClear =
-            new JButton("Clear");
-
-
-    JTable table =
-            new JTable();
-
-    DefaultTableModel model;
-
-
+    private JTable table = new JTable();
+    private DefaultTableModel model;
 
     //---------------------------------
     // CONSTRUCTOR
     //---------------------------------
-
-    public SekolahView(){
-
+    public SekolahView() {
         initComponents();
-
         loadTable();
-
     }
-
-
 
     //---------------------------------
     // GUI
     //---------------------------------
-
-    void initComponents(){
-
-        setTitle(
-                "Kelola Sekolah"
-        );
-
-        setSize(
-                950,
-                600
-        );
-
-        setLocationRelativeTo(
-                null
-        );
-
-        setLayout(null);
-
-        // Atur latar belakang dan font
-        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
+    void initComponents() {
+        setTitle("Kelola Sekolah");
+        setSize(950, 600);
+        setMinimumSize(new Dimension(800, 500));
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
 
         //----------------------------------
         // HEADER PANEL
@@ -132,108 +65,123 @@ public class SekolahView extends JFrame {
         JPanel headerPanel = UIHelper.createHeaderPanel(
                 "KELOLA DATA SEKOLAH",
                 "Mengelola daftar sekolah penerima program Makan Bergizi Gratis",
-                950,
                 this,
-                new DashboardView()
+                () -> new DashboardView()
         );
-        add(headerPanel);
+        add(headerPanel, BorderLayout.NORTH);
 
-        //---------------------------------
-        // INPUT (SHIFTED y BY +70)
-        //---------------------------------
+        //----------------------------------
+        // CONTENT PANEL (BorderLayout)
+        //----------------------------------
+        JPanel contentPanel = new JPanel(new BorderLayout(15, 15));
+        contentPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
+
+        // UPPER PANEL (Form + Buttons)
+        JPanel upperPanel = new JPanel(new BorderLayout(25, 20));
+        upperPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+
+        // Form Input Panel (GridBagLayout)
+        JPanel formPanel = new JPanel(new GridBagLayout());
+        formPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // Style Labels
         lblId.setFont(UIHelper.FONT_LABEL);
         lblId.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblId.setBounds(30, 100, 100, 25);
-
-        txtId.setFont(UIHelper.FONT_FIELD);
-        txtId.setBounds(180, 100, 200, 28);
-
         lblNama.setFont(UIHelper.FONT_LABEL);
         lblNama.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblNama.setBounds(30, 140, 120, 25);
-
-        txtNama.setFont(UIHelper.FONT_FIELD);
-        txtNama.setBounds(180, 140, 220, 28);
-
         lblAlamat.setFont(UIHelper.FONT_LABEL);
         lblAlamat.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblAlamat.setBounds(30, 180, 120, 25);
+        lblKecamatan.setFont(UIHelper.FONT_LABEL);
+        lblKecamatan.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblPJ.setFont(UIHelper.FONT_LABEL);
+        lblPJ.setForeground(UIHelper.COLOR_TEXT_DARK);
 
+        // Style Input Fields
+        txtId.setFont(UIHelper.FONT_FIELD);
+        txtNama.setFont(UIHelper.FONT_FIELD);
         txtAlamat.setFont(UIHelper.FONT_FIELD);
         txtAlamat.setLineWrap(true);
         txtAlamat.setWrapStyleWord(true);
-
-        JScrollPane alamatScroll =
-                new JScrollPane(
-                        txtAlamat
-                );
-        alamatScroll.setBounds(180, 180, 220, 70);
-
-        lblKecamatan.setFont(UIHelper.FONT_LABEL);
-        lblKecamatan.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblKecamatan.setBounds(30, 270, 120, 25);
-
         txtKecamatan.setFont(UIHelper.FONT_FIELD);
-        txtKecamatan.setBounds(180, 270, 220, 28);
-
-        lblPJ.setFont(UIHelper.FONT_LABEL);
-        lblPJ.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblPJ.setBounds(30, 310, 150, 25);
-
         txtPJ.setFont(UIHelper.FONT_FIELD);
-        txtPJ.setBounds(180, 310, 220, 28);
 
-        add(lblId);
-        add(txtId);
-        add(lblNama);
-        add(txtNama);
-        add(lblAlamat);
-        add(alamatScroll);
-        add(lblKecamatan);
-        add(txtKecamatan);
-        add(lblPJ);
-        add(txtPJ);
+        JScrollPane alamatScroll = new JScrollPane(txtAlamat);
+        alamatScroll.setPreferredSize(new Dimension(220, 60));
 
-        //---------------------------------
-        // BUTTONS (SHIFTED y BY +70, STYLED)
-        //---------------------------------
+        // ID
+        gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0.0;
+        formPanel.add(lblId, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtId, gbc);
+
+        // Nama Sekolah
+        gbc.gridx = 0; gbc.gridy = 1; gbc.weightx = 0.0;
+        formPanel.add(lblNama, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtNama, gbc);
+
+        // Alamat
+        gbc.gridx = 0; gbc.gridy = 2; gbc.weightx = 0.0;
+        gbc.anchor = GridBagConstraints.NORTH;
+        formPanel.add(lblAlamat, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(alamatScroll, gbc);
+
+        // Kecamatan
+        gbc.gridx = 0; gbc.gridy = 3; gbc.weightx = 0.0;
+        formPanel.add(lblKecamatan, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtKecamatan, gbc);
+
+        // Penanggung Jawab
+        gbc.gridx = 0; gbc.gridy = 4; gbc.weightx = 0.0;
+        formPanel.add(lblPJ, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtPJ, gbc);
+
+        upperPanel.add(formPanel, BorderLayout.CENTER);
+
+        // Buttons Panel (GridLayout)
+        JPanel btnPanel = new JPanel(new GridLayout(2, 3, 10, 10));
+        btnPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+
         UIHelper.styleButton(btnTambah, true);
-        UIHelper.styleButton(btnUpdate, false);
-        UIHelper.styleButton(btnDelete, false);
-        UIHelper.styleButton(btnCari, false);
-        UIHelper.styleButton(btnClear, false);
+        UIHelper.styleButton(btnUpdate, true);
+        UIHelper.styleDangerButton(btnDelete);
+        UIHelper.styleButton(btnCari, true);
+        UIHelper.styleButton(btnClear, true);
 
-        btnTambah.setBounds(500, 110, 100, 32);
-        btnUpdate.setBounds(620, 110, 100, 32);
-        btnDelete.setBounds(740, 110, 100, 32);
-        btnCari.setBounds(500, 160, 100, 32);
-        btnClear.setBounds(620, 160, 100, 32);
+        btnPanel.add(btnTambah);
+        btnPanel.add(btnUpdate);
+        btnPanel.add(btnDelete);
+        btnPanel.add(btnCari);
+        btnPanel.add(btnClear);
+        btnPanel.add(new JLabel("")); // Placeholder grid kosong
 
-        add(btnTambah);
-        add(btnUpdate);
-        add(btnDelete);
-        add(btnCari);
-        add(btnClear);
+        upperPanel.add(btnPanel, BorderLayout.EAST);
+        contentPanel.add(upperPanel, BorderLayout.NORTH);
 
-        //---------------------------------
         // TABLE
-        //---------------------------------
         model = new DefaultTableModel();
         model.addColumn("ID");
         model.addColumn("Nama");
         model.addColumn("Alamat");
         model.addColumn("Kecamatan");
         model.addColumn("Penanggung Jawab");
-
         table.setModel(model);
         UIHelper.styleTable(table);
 
         JScrollPane scroll = new JScrollPane(table);
-        scroll.setBounds(30, 400, 890, 140);
-        add(scroll);
+        contentPanel.add(scroll, BorderLayout.CENTER);
+
+        add(contentPanel, BorderLayout.CENTER);
 
         //---------------------------------
-        // EVENT
+        // EVENT LISTENERS
         //---------------------------------
         btnTambah.addActionListener(e -> tambah());
         btnUpdate.addActionListener(e -> update());
@@ -241,415 +189,133 @@ public class SekolahView extends JFrame {
         btnCari.addActionListener(e -> cari());
         btnClear.addActionListener(e -> clear());
 
-        table.addMouseListener(
-        new MouseAdapter(){
+        table.addMouseListener(new MouseAdapter(){
+            @Override
             public void mouseClicked(MouseEvent e){
                 int row = table.getSelectedRow();
-                txtId.setText(model.getValueAt(row,0).toString());
-                txtNama.setText(model.getValueAt(row,1).toString());
-                txtAlamat.setText(model.getValueAt(row,2).toString());
-                txtKecamatan.setText(model.getValueAt(row,3).toString());
-                txtPJ.setText(model.getValueAt(row,4).toString());
+                txtId.setText(model.getValueAt(row, 0).toString());
+                txtNama.setText(model.getValueAt(row, 1).toString());
+                txtAlamat.setText(model.getValueAt(row, 2).toString());
+                txtKecamatan.setText(model.getValueAt(row, 3).toString());
+                txtPJ.setText(model.getValueAt(row, 4).toString());
             }
         });
 
         setVisible(true);
-
     }
 
-
-
     //---------------------------------
-    // LOAD TABLE
+    // BUSINESS LOGIC METHODS
     //---------------------------------
-
-    void loadTable(){
-
+    void loadTable() {
         model.setRowCount(0);
-
-
-        List<Sekolah>
-        list=
-
-        controller
-        .tampilSemua();
-
-
-        for(Sekolah s:list){
-
-            model.addRow(
-
-            new Object[]{
-
-            s.getIdSekolah(),
-
-            s.getNamaSekolah(),
-
-            s.getAlamat(),
-
-            s.getKecamatan(),
-
-            s.getPenanggungJawab()
-
+        List<Sekolah> list = controller.tampilSemua();
+        for(Sekolah s : list){
+            model.addRow(new Object[]{
+                s.getIdSekolah(),
+                s.getNamaSekolah(),
+                s.getAlamat(),
+                s.getKecamatan(),
+                s.getPenanggungJawab()
             });
-
         }
-
     }
 
-
-
-    //---------------------------------
-    // INSERT
-    //---------------------------------
-
-    void tambah(){
-
-        if(
-
-        Validator.isEmpty(
-                txtNama.getText())
-
-        ){
-
-            JOptionPane
-            .showMessageDialog(
-
-            null,
-
-            "Nama kosong"
-
-            );
-
+    void tambah() {
+        if(Validator.isEmpty(txtNama.getText())) {
+            JOptionPane.showMessageDialog(this, "Nama kosong");
             return;
-
         }
+        Sekolah s = new Sekolah();
+        s.setNamaSekolah(txtNama.getText());
+        s.setAlamat(txtAlamat.getText());
+        s.setKecamatan(txtKecamatan.getText());
+        s.setPenanggungJawab(txtPJ.getText());
 
-
-        Sekolah s =
-                new Sekolah();
-
-        s.setNamaSekolah(
-                txtNama.getText());
-
-        s.setAlamat(
-                txtAlamat.getText());
-
-        s.setKecamatan(
-                txtKecamatan.getText());
-
-        s.setPenanggungJawab(
-                txtPJ.getText());
-
-
-        
-         boolean berhasil =
-
-               controller.tambah(s);
-
-
-
+        boolean berhasil = controller.tambah(s);
         if(berhasil){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data berhasil ditambah"
-
-            );
-
+            JOptionPane.showMessageDialog(this, "Data berhasil ditambah");
             loadTable();
-
             clear();
-
+        } else {
+            JOptionPane.showMessageDialog(this, "Data gagal ditambah");
         }
-
-        else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data gagal ditambah"
-
-            );
-
-        }
-        
-        loadTable();
-
-        clear();
-
     }
 
+    void update() {
+        if(Validator.isEmpty(txtId.getText())) {
+            JOptionPane.showMessageDialog(this, "ID kosong, silakan cari data terlebih dahulu");
+            return;
+        }
+        Sekolah s = new Sekolah();
+        s.setIdSekolah(Integer.parseInt(txtId.getText()));
+        s.setNamaSekolah(txtNama.getText());
+        s.setAlamat(txtAlamat.getText());
+        s.setKecamatan(txtKecamatan.getText());
+        s.setPenanggungJawab(txtPJ.getText());
 
-
-    //---------------------------------
-    // UPDATE
-    //---------------------------------
-
-    void update(){
-
-        Sekolah s =
-                new Sekolah();
-
-
-        s.setIdSekolah(
-
-        Integer.parseInt(
-                txtId.getText()));
-
-        s.setNamaSekolah(
-                txtNama.getText());
-
-        s.setAlamat(
-                txtAlamat.getText());
-
-        s.setKecamatan(
-                txtKecamatan.getText());
-
-        s.setPenanggungJawab(
-                txtPJ.getText());
-
-
-       
-          boolean berhasil =
-
-               controller.ubah(s);
-
-
-
+        boolean berhasil = controller.ubah(s);
         if(berhasil){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data berhasil diupdate"
-
-            );
-
+            JOptionPane.showMessageDialog(this, "Data berhasil diupdate");
             loadTable();
-
             clear();
-
+        } else {
+            JOptionPane.showMessageDialog(this, "Data gagal diupdate");
         }
-
-        else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data gagal diupdate"
-
-            );
-
-        }
-
-        loadTable();
-
     }
 
-
-
-    //---------------------------------
-    // DELETE
-    //---------------------------------
-
- void hapus(){
-
-    //---------------------------------
-    // VALIDASI ID
-    //---------------------------------
-
-    if(
-
-    txtId.getText().trim()
-    .isEmpty()
-
-    ){
-
-        JOptionPane.showMessageDialog(
-
-                this,
-
-                "Pilih data terlebih dahulu"
-
+    void hapus() {
+        if(txtId.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data terlebih dahulu");
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(
+            this, "Yakin ingin menghapus data?", "Konfirmasi Delete", JOptionPane.YES_NO_OPTION
         );
 
-        return;
-
-    }
-
-
-
-    //---------------------------------
-    // KONFIRMASI DELETE
-    //---------------------------------
-
-    int confirm =
-
-            JOptionPane
-            .showConfirmDialog(
-
-            this,
-
-            "Yakin ingin menghapus data?",
-
-            "Konfirmasi Delete",
-
-            JOptionPane.YES_NO_OPTION
-
-            );
-
-
-
-    if(confirm == JOptionPane.YES_OPTION){
-
-        try{
-
-            int id =
-
-                    Integer.parseInt(
-
-                    txtId.getText()
-
-                    );
-
-
-
-            boolean berhasil =
-
-                    controller
-                    .hapus(id);
-
-
-
-            if(berhasil){
-
-                JOptionPane.showMessageDialog(
-
-                        this,
-
-                        "Data berhasil dihapus"
-
-                );
-
-                loadTable();
-
-                clear();
-
+        if(confirm == JOptionPane.YES_OPTION){
+            try {
+                int id = Integer.parseInt(txtId.getText());
+                boolean berhasil = controller.hapus(id);
+                if(berhasil){
+                    JOptionPane.showMessageDialog(this, "Data berhasil dihapus");
+                    loadTable();
+                    clear();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Data gagal dihapus");
+                }
+            } catch(Exception e) {
+                JOptionPane.showMessageDialog(this, "Error : " + e.getMessage());
             }
-
-            else{
-
-                JOptionPane.showMessageDialog(
-
-                        this,
-
-                        "Data gagal dihapus"
-
-                );
-
-            }
-
         }
-
-        catch(Exception e){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Error : "
-                    +e.getMessage()
-
-            );
-
-        }
-
     }
 
-}
-
-
-
-    //---------------------------------
-    // SEARCH
-    //---------------------------------
-
-    void cari(){
-
-        Sekolah s=
-
-        controller.cari(
-
-        Integer.parseInt(
-                txtId.getText()));
-
-
-        if(s!=null){
-
-            txtNama.setText(
-                    s.getNamaSekolah());
-
-            txtAlamat.setText(
-                    s.getAlamat());
-
-            txtKecamatan.setText(
-                    s.getKecamatan());
-
-            txtPJ.setText(
-                    s.getPenanggungJawab());
-
+    void cari() {
+        if(Validator.isEmpty(txtId.getText())) {
+            JOptionPane.showMessageDialog(this, "Masukkan ID untuk mencari");
+            return;
         }
-           else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data tidak ditemukan"
-
-            );
-
+        int id = Integer.parseInt(txtId.getText());
+        Sekolah s = controller.cari(id);
+        if(s != null){
+            txtNama.setText(s.getNamaSekolah());
+            txtAlamat.setText(s.getAlamat());
+            txtKecamatan.setText(s.getKecamatan());
+            txtPJ.setText(s.getPenanggungJawab());
+        } else {
+            JOptionPane.showMessageDialog(this, "Data tidak ditemukan");
         }
-
     }
 
-
-
-    //---------------------------------
-    // CLEAR
-    //---------------------------------
-
-    void clear(){
-
+    void clear() {
         txtId.setText("");
-
         txtNama.setText("");
-
         txtAlamat.setText("");
-
         txtKecamatan.setText("");
-
         txtPJ.setText("");
-
     }
 
-
-
-    //---------------------------------
-    // MAIN
-    //---------------------------------
-
-    public static void main(
-            String[] args){
-
+    public static void main(String[] args) {
         new SekolahView();
-
     }
-
 }

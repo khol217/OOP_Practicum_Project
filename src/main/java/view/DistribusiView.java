@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package view;
 
 import controller.DistribusiController;
@@ -12,6 +8,7 @@ import model.Distribusi;
 import model.JadwalDistribusi;
 import model.MenuMakanan;
 import helper.UIHelper;
+import helper.Validator;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -19,156 +16,61 @@ import java.awt.Component;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-
 import java.util.List;
 
-public class DistribusiView
-extends JFrame{
+public class DistribusiView extends JFrame {
 
-    //----------------------------------
-    // CONTROLLER
-    //----------------------------------
-
-    DistribusiController controller =
-            new DistribusiController();
-
-    JadwalController jadwalController =
-            new JadwalController();
-
-    MenuController menuController =
-            new MenuController();
-
-
+    DistribusiController controller = new DistribusiController();
+    JadwalController jadwalController = new JadwalController();
+    MenuController menuController = new MenuController();
 
     //----------------------------------
     // COMPONENT
     //----------------------------------
+    private JLabel lblId = new JLabel("ID");
+    private JLabel lblJadwal = new JLabel("Jadwal");
+    private JLabel lblMenu = new JLabel("Menu");
+    private JLabel lblJumlah = new JLabel("Jumlah");
+    private JLabel lblStatus = new JLabel("Status");
+    private JLabel lblKet = new JLabel("Keterangan");
 
-    JLabel lblId =
-            new JLabel("ID");
+    private JTextField txtId = new JTextField();
+    private JTextField txtJumlah = new JTextField();
+    private JTextArea txtKet = new JTextArea();
 
-    JLabel lblJadwal =
-            new JLabel("Jadwal");
+    private JComboBox<JadwalDistribusi> cbJadwal = new JComboBox<>();
+    private JComboBox<MenuMakanan> cbMenu = new JComboBox<>();
+    private JComboBox<String> cbStatus = new JComboBox<>(new String[]{"PENDING", "SELESAI"});
 
-    JLabel lblMenu =
-            new JLabel("Menu");
+    private JButton btnTambah = new JButton("Tambah");
+    private JButton btnUpdate = new JButton("Update");
+    private JButton btnDelete = new JButton("Delete");
+    private JButton btnCari = new JButton("Cari");
+    private JButton btnClear = new JButton("Clear");
 
-    JLabel lblJumlah =
-            new JLabel("Jumlah");
-
-    JLabel lblStatus =
-            new JLabel("Status");
-
-    JLabel lblKet =
-            new JLabel("Keterangan");
-
-
-
-    JTextField txtId =
-            new JTextField();
-
-    JTextField txtJumlah =
-            new JTextField();
-
-
-
-    JTextArea txtKet =
-            new JTextArea();
-
-
-
-    JComboBox<JadwalDistribusi>
-            cbJadwal=
-            new JComboBox<>();
-
-
-
-    JComboBox<MenuMakanan>
-            cbMenu=
-            new JComboBox<>();
-
-
-
-    JComboBox<String>
-            cbStatus=
-
-            new JComboBox<>(
-
-            new String[]{
-
-            "PENDING",
-
-            "SELESAI"
-            }
-
-            );
-
-
-
-    JButton btnTambah =
-            new JButton("Tambah");
-
-    JButton btnUpdate =
-            new JButton("Update");
-
-    JButton btnDelete =
-            new JButton("Delete");
-
-    JButton btnCari =
-            new JButton("Cari");
-
-    JButton btnClear =
-            new JButton("Clear");
-
-
-    JTable table =
-            new JTable();
-
-    DefaultTableModel model;
-
-
+    private JTable table = new JTable();
+    private DefaultTableModel model;
 
     //----------------------------------
     // CONSTRUCTOR
     //----------------------------------
-
-    public DistribusiView(){
-
+    public DistribusiView() {
         initComponents();
-
         loadJadwal();
-
         loadMenu();
-
         loadTable();
-
     }
-
-
 
     //----------------------------------
     // GUI
     //----------------------------------
-
-    void initComponents(){
-
-        setTitle(
-                "Kelola Distribusi"
-        );
-
-        setSize(
-                1000,
-                600
-        );
-
-        setLocationRelativeTo(
-                null
-        );
-
-        setLayout(null);
-
-        // Atur latar belakang dan font
-        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
+    void initComponents() {
+        setTitle("Kelola Distribusi");
+        setSize(1000, 600);
+        setMinimumSize(new Dimension(850, 500));
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
 
         //----------------------------------
         // HEADER PANEL
@@ -176,766 +78,300 @@ extends JFrame{
         JPanel headerPanel = UIHelper.createHeaderPanel(
                 "KELOLA REALISASI DISTRIBUSI",
                 "Mencatat laporan dan status pengiriman makanan bergizi",
-                1000,
                 this,
-                new DashboardView()
+                () -> new DashboardView()
         );
-        add(headerPanel);
+        add(headerPanel, BorderLayout.NORTH);
 
         //----------------------------------
-        // INPUT (SHIFTED y BY +70)
+        // CONTENT PANEL (BorderLayout)
         //----------------------------------
+        JPanel contentPanel = new JPanel(new BorderLayout(15, 15));
+        contentPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
+
+        // UPPER PANEL (Form + Buttons)
+        JPanel upperPanel = new JPanel(new BorderLayout(25, 20));
+        upperPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+
+        // Form Input Panel (GridBagLayout)
+        JPanel formPanel = new JPanel(new GridBagLayout());
+        formPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(4, 5, 4, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // Style Labels
         lblId.setFont(UIHelper.FONT_LABEL);
         lblId.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblId.setBounds(30, 100, 100, 25);
-
-        txtId.setFont(UIHelper.FONT_FIELD);
-        txtId.setBounds(170, 100, 200, 28);
-
         lblJadwal.setFont(UIHelper.FONT_LABEL);
         lblJadwal.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblJadwal.setBounds(30, 140, 100, 25);
-
-        cbJadwal.setFont(UIHelper.FONT_FIELD);
-        cbJadwal.setBounds(170, 140, 250, 28);
-
         lblMenu.setFont(UIHelper.FONT_LABEL);
         lblMenu.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblMenu.setBounds(30, 180, 100, 25);
-
-        cbMenu.setFont(UIHelper.FONT_FIELD);
-        cbMenu.setBounds(170, 180, 250, 28);
-
         lblJumlah.setFont(UIHelper.FONT_LABEL);
         lblJumlah.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblJumlah.setBounds(30, 220, 120, 25);
-
-        txtJumlah.setFont(UIHelper.FONT_FIELD);
-        txtJumlah.setBounds(170, 220, 200, 28);
-
         lblStatus.setFont(UIHelper.FONT_LABEL);
         lblStatus.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblStatus.setBounds(30, 260, 100, 25);
-
-        cbStatus.setFont(UIHelper.FONT_FIELD);
-        cbStatus.setBounds(170, 260, 200, 28);
-
         lblKet.setFont(UIHelper.FONT_LABEL);
         lblKet.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblKet.setBounds(30, 300, 100, 25);
 
+        // Style Inputs
+        txtId.setFont(UIHelper.FONT_FIELD);
+        cbJadwal.setFont(UIHelper.FONT_FIELD);
+        cbMenu.setFont(UIHelper.FONT_FIELD);
+        txtJumlah.setFont(UIHelper.FONT_FIELD);
+        cbStatus.setFont(UIHelper.FONT_FIELD);
         txtKet.setFont(UIHelper.FONT_FIELD);
         txtKet.setLineWrap(true);
         txtKet.setWrapStyleWord(true);
 
-        JScrollPane ketScroll =
-                new JScrollPane(
-                        txtKet
-                );
-        ketScroll.setBounds(170, 300, 250, 80);
+        JScrollPane ketScroll = new JScrollPane(txtKet);
+        ketScroll.setPreferredSize(new Dimension(250, 60));
 
-        add(lblId);
-        add(txtId);
-        add(lblJadwal);
-        add(cbJadwal);
-        add(lblMenu);
-        add(cbMenu);
-        add(lblJumlah);
-        add(txtJumlah);
-        add(lblStatus);
-        add(cbStatus);
-        add(lblKet);
-        add(ketScroll);
+        // ID
+        gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0.0;
+        formPanel.add(lblId, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtId, gbc);
 
-        //----------------------------------
-        // BUTTONS (SHIFTED y BY +70, STYLED)
-        //----------------------------------
+        // Jadwal ComboBox
+        gbc.gridx = 0; gbc.gridy = 1; gbc.weightx = 0.0;
+        formPanel.add(lblJadwal, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(cbJadwal, gbc);
+
+        // Menu ComboBox
+        gbc.gridx = 0; gbc.gridy = 2; gbc.weightx = 0.0;
+        formPanel.add(lblMenu, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(cbMenu, gbc);
+
+        // Jumlah
+        gbc.gridx = 0; gbc.gridy = 3; gbc.weightx = 0.0;
+        formPanel.add(lblJumlah, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtJumlah, gbc);
+
+        // Status ComboBox
+        gbc.gridx = 0; gbc.gridy = 4; gbc.weightx = 0.0;
+        formPanel.add(lblStatus, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(cbStatus, gbc);
+
+        // Keterangan
+        gbc.gridx = 0; gbc.gridy = 5; gbc.weightx = 0.0;
+        gbc.anchor = GridBagConstraints.NORTH;
+        formPanel.add(lblKet, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(ketScroll, gbc);
+
+        upperPanel.add(formPanel, BorderLayout.CENTER);
+
+        // Buttons Panel (GridLayout)
+        JPanel btnPanel = new JPanel(new GridLayout(2, 3, 10, 10));
+        btnPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+
         UIHelper.styleButton(btnTambah, true);
-        UIHelper.styleButton(btnUpdate, false);
-        UIHelper.styleButton(btnDelete, false);
-        UIHelper.styleButton(btnCari, false);
-        UIHelper.styleButton(btnClear, false);
+        UIHelper.styleButton(btnUpdate, true);
+        UIHelper.styleDangerButton(btnDelete);
+        UIHelper.styleButton(btnCari, true);
+        UIHelper.styleButton(btnClear, true);
 
-        btnTambah.setBounds(500, 110, 100, 32);
-        btnUpdate.setBounds(620, 110, 100, 32);
-        btnDelete.setBounds(740, 110, 100, 32);
-        btnCari.setBounds(500, 160, 100, 32);
-        btnClear.setBounds(620, 160, 100, 32);
+        btnPanel.add(btnTambah);
+        btnPanel.add(btnUpdate);
+        btnPanel.add(btnDelete);
+        btnPanel.add(btnCari);
+        btnPanel.add(btnClear);
+        btnPanel.add(new JLabel("")); // Placeholder grid kosong
 
-        add(btnTambah);
-        add(btnUpdate);
-        add(btnDelete);
-        add(btnCari);
-        add(btnClear);
+        upperPanel.add(btnPanel, BorderLayout.EAST);
+        contentPanel.add(upperPanel, BorderLayout.NORTH);
 
-        //----------------------------------
         // TABLE
-        //----------------------------------
-        model= new DefaultTableModel();
+        model = new DefaultTableModel();
         model.addColumn("ID");
         model.addColumn("Jadwal");
         model.addColumn("Menu");
         model.addColumn("Jumlah");
         model.addColumn("Status");
         model.addColumn("Keterangan");
-
         table.setModel(model);
         UIHelper.styleTable(table);
 
         JScrollPane scroll = new JScrollPane(table);
-        scroll.setBounds(30, 420, 940, 130);
-        add(scroll);
+        contentPanel.add(scroll, BorderLayout.CENTER);
+
+        add(contentPanel, BorderLayout.CENTER);
 
         //----------------------------------
-        // EVENT
+        // EVENT LISTENERS
         //----------------------------------
-        btnTambah.addActionListener(e->tambah());
-        btnUpdate.addActionListener(e->update());
-        btnDelete.addActionListener(e->hapus());
-        btnCari.addActionListener(e->cari());
-        btnClear.addActionListener(e->clear());
+        btnTambah.addActionListener(e -> tambah());
+        btnUpdate.addActionListener(e -> update());
+        btnDelete.addActionListener(e -> hapus());
+        btnCari.addActionListener(e -> cari());
+        btnClear.addActionListener(e -> clear());
 
-        table.addMouseListener(
-        new MouseAdapter(){
+        table.addMouseListener(new MouseAdapter(){
+            @Override
             public void mouseClicked(MouseEvent e){
                 int row = table.getSelectedRow();
-                txtId.setText(model.getValueAt(row,0).toString());
+                txtId.setText(model.getValueAt(row, 0).toString());
             }
         });
 
         setVisible(true);
-
     }
 
-
-
     //----------------------------------
-    // LOAD COMBO
+    // BUSINESS LOGIC METHODS
     //----------------------------------
-
-    void loadJadwal(){
-
+    void loadJadwal() {
         cbJadwal.removeAllItems();
-
-
-        List<JadwalDistribusi>
-        list=
-
-        jadwalController
-        .tampilSemua();
-
-
-        for(
-
-        JadwalDistribusi j
-        : list
-
-        ){
-
+        List<JadwalDistribusi> list = jadwalController.tampilSemua();
+        for(JadwalDistribusi j : list) {
             cbJadwal.addItem(j);
-
         }
-
     }
 
-
-
-    void loadMenu(){
-
+    void loadMenu() {
         cbMenu.removeAllItems();
-
-
-        List<MenuMakanan>
-        list=
-
-        menuController
-        .tampilSemua();
-
-
-        for(
-
-        MenuMakanan m
-        : list
-
-        ){
-
+        List<MenuMakanan> list = menuController.tampilSemua();
+        for(MenuMakanan m : list) {
             cbMenu.addItem(m);
-
         }
-
     }
 
-
-
-    //----------------------------------
-    // LOAD TABLE
-    //----------------------------------
-
-    void loadTable(){
-
+    void loadTable() {
         model.setRowCount(0);
-
-
-        List<Distribusi>
-        list=
-
-        controller
-        .tampilSemua();
-
-
-        for(
-
-        Distribusi d
-        : list
-
-        ){
-
-            model.addRow(
-
-            new Object[]{
-
-            d.getIdDistribusi(),
-
-            d.getJadwal()
-            .getIdJadwal(),
-
-            d.getMenu()
-            .getNamaMenu(),
-
-            d.getJumlahPenerima(),
-
-            d.getStatus(),
-
-            d.getKeterangan()
-
-            }
-
-            );
-
+        List<Distribusi> list = controller.tampilSemua();
+        for(Distribusi d : list){
+            model.addRow(new Object[]{
+                d.getIdDistribusi(),
+                d.getJadwal().getIdJadwal(),
+                d.getMenu().getNamaMenu(),
+                d.getJumlahPenerima(),
+                d.getStatus(),
+                d.getKeterangan()
+            });
         }
-
     }
 
-
-
-    //----------------------------------
-    // INSERT
-    //----------------------------------
-
-    void tambah(){
-
-        Distribusi d=
-                new Distribusi();
-
-
-        d.setJadwal(
-
-        (JadwalDistribusi)
-
-        cbJadwal
-        .getSelectedItem()
-
-        );
-
-
-        d.setMenu(
-
-        (MenuMakanan)
-
-        cbMenu
-        .getSelectedItem()
-
-        );
-
-
-        d.setJumlahPenerima(
-
-        Integer.parseInt(
-
-        txtJumlah.getText()
-
-        )
-
-        );
-
-
-        d.setStatus(
-
-        cbStatus
-        .getSelectedItem()
-        .toString()
-
-        );
-
-
-        d.setKeterangan(
-                txtKet.getText()
-        );
-
-
-       
-          boolean berhasil =
-
-                controller.tambah(d);
-
-
-
-        if(berhasil){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data berhasil ditambah"
-
-            );
-
-            loadTable();
-
-            clear();
-
-        }
-
-        else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data gagal ditambah"
-
-            );
-
-        }
-        
-        loadTable();
-
-        clear();
-
-    }
-
-
-
-    //----------------------------------
-    // UPDATE
-    //----------------------------------
-
-    void update(){
-
-        Distribusi d=
-                new Distribusi();
-
-
-        d.setIdDistribusi(
-
-        Integer.parseInt(
-
-        txtId.getText()
-
-        )
-
-        );
-
-
-        d.setJadwal(
-        (JadwalDistribusi)
-
-        cbJadwal
-        .getSelectedItem()
-
-        );
-
-
-        d.setMenu(
-        (MenuMakanan)
-
-        cbMenu
-        .getSelectedItem()
-
-        );
-
-
-        d.setJumlahPenerima(
-
-        Integer.parseInt(
-        txtJumlah.getText()
-        )
-
-        );
-
-
-        d.setStatus(
-
-        cbStatus
-        .getSelectedItem()
-        .toString()
-
-        );
-
-
-        d.setKeterangan(
-                txtKet.getText()
-        );
-
-
-        controller.ubah(d);
-         boolean berhasil =
-
-              controller.ubah(d);
-
-
-
-        if(berhasil){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data berhasil diupdate"
-
-            );
-
-            loadTable();
-
-            clear();
-
-        }
-
-        else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data gagal diupdate"
-
-            );
-
-        }
-
-        loadTable();
-
-    }
-
-
-
-    //----------------------------------
-    // DELETE
-    //----------------------------------
-
-    void hapus(){
-
-    //---------------------------------
-    // VALIDASI ID
-    //---------------------------------
-
-    if(
-
-    txtId.getText().trim()
-    .isEmpty()
-
-    ){
-
-        JOptionPane.showMessageDialog(
-
-                this,
-
-                "Pilih data terlebih dahulu"
-
-        );
-
-        return;
-
-    }
-
-
-
-    //---------------------------------
-    // KONFIRMASI DELETE
-    //---------------------------------
-
-    int confirm =
-
-            JOptionPane
-            .showConfirmDialog(
-
-            this,
-
-            "Yakin ingin menghapus data?",
-
-            "Konfirmasi Delete",
-
-            JOptionPane.YES_NO_OPTION
-
-            );
-
-
-
-    if(confirm == JOptionPane.YES_OPTION){
-
-        try{
-
-            int id =
-
-                    Integer.parseInt(
-
-                    txtId.getText()
-
-                    );
-
-
-
-            boolean berhasil =
-
-                    controller
-                    .hapus(id);
-
-
-
+    void tambah() {
+        try {
+            Distribusi d = new Distribusi();
+            d.setJadwal((JadwalDistribusi) cbJadwal.getSelectedItem());
+            d.setMenu((MenuMakanan) cbMenu.getSelectedItem());
+            d.setJumlahPenerima(Integer.parseInt(txtJumlah.getText()));
+            d.setStatus(cbStatus.getSelectedItem().toString());
+            d.setKeterangan(txtKet.getText());
+
+            boolean berhasil = controller.tambah(d);
             if(berhasil){
-
-                JOptionPane.showMessageDialog(
-
-                        this,
-
-                        "Data berhasil dihapus"
-
-                );
-
+                JOptionPane.showMessageDialog(this, "Data berhasil ditambah");
                 loadTable();
-
                 clear();
-
+            } else {
+                JOptionPane.showMessageDialog(this, "Data gagal ditambah");
             }
-
-            else{
-
-                JOptionPane.showMessageDialog(
-
-                        this,
-
-                        "Data gagal dihapus"
-
-                );
-
-            }
-
+        } catch(Exception e) {
+            JOptionPane.showMessageDialog(this, "Format data salah: " + e.getMessage());
         }
-
-        catch(Exception e){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Error : "
-                    +e.getMessage()
-
-            );
-
-        }
-
     }
 
-}
-
-
-
-    //----------------------------------
-    // SEARCH
-    //----------------------------------
-
-    void cari(){
-
-    try{
-
-        Distribusi d =
-
-                controller.cari(
-
-                Integer.parseInt(
-                        txtId.getText()
-                )
-
-                );
-
-
-        if(d != null){
-
-            //----------------------------------
-            // JUMLAH
-            //----------------------------------
-
-            txtJumlah.setText(
-
-                    String.valueOf(
-
-                    d.getJumlahPenerima()
-
-                    )
-
-            );
-
-
-            //----------------------------------
-            // KETERANGAN
-            //----------------------------------
-
-            txtKet.setText(
-
-                    d.getKeterangan()
-
-            );
-
-
-            //----------------------------------
-            // STATUS
-            //----------------------------------
-
-            cbStatus.setSelectedItem(
-
-                    d.getStatus()
-
-            );
-
-
-            //----------------------------------
-            // COMBO JADWAL
-            //----------------------------------
-
-            for(
-
-                int i = 0;
-
-                i < cbJadwal.getItemCount();
-
-                i++
-
-            ){
-
-                JadwalDistribusi j =
-
-                        cbJadwal.getItemAt(i);
-
-
-                if(
-
-                j.getIdJadwal()
-
-                ==
-
-                d.getJadwal()
-                .getIdJadwal()
-
-                ){
-
-                    cbJadwal
-                    .setSelectedIndex(i);
-
-                    break;
-
-                }
-
-            }
-
-
-            //----------------------------------
-            // COMBO MENU
-            //----------------------------------
-
-            for(
-
-                int i = 0;
-
-                i < cbMenu.getItemCount();
-
-                i++
-
-            ){
-
-                MenuMakanan m =
-
-                        cbMenu.getItemAt(i);
-
-
-                if(
-
-                m.getIdMenu()
-
-                ==
-
-                d.getMenu()
-                .getIdMenu()
-
-                ){
-
-                    cbMenu
-                    .setSelectedIndex(i);
-
-                    break;
-
-                }
-
-            }
-
+    void update() {
+        if(Validator.isEmpty(txtId.getText())) {
+            JOptionPane.showMessageDialog(this, "ID kosong, silakan cari data terlebih dahulu");
+            return;
         }
+        try {
+            Distribusi d = new Distribusi();
+            d.setIdDistribusi(Integer.parseInt(txtId.getText()));
+            d.setJadwal((JadwalDistribusi) cbJadwal.getSelectedItem());
+            d.setMenu((MenuMakanan) cbMenu.getSelectedItem());
+            d.setJumlahPenerima(Integer.parseInt(txtJumlah.getText()));
+            d.setStatus(cbStatus.getSelectedItem().toString());
+            d.setKeterangan(txtKet.getText());
 
-        else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data tidak ditemukan"
-
-            );
-
+            boolean berhasil = controller.ubah(d);
+            if(berhasil){
+                JOptionPane.showMessageDialog(this, "Data berhasil diupdate");
+                loadTable();
+                clear();
+            } else {
+                JOptionPane.showMessageDialog(this, "Data gagal diupdate");
+            }
+        } catch(Exception e) {
+            JOptionPane.showMessageDialog(this, "Format data salah: " + e.getMessage());
         }
-
     }
 
-    catch(Exception e){
-
-        JOptionPane.showMessageDialog(
-
-                this,
-
-                "Error : "
-                + e.getMessage()
-
+    void hapus() {
+        if(txtId.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data terlebih dahulu");
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(
+            this, "Yakin ingin menghapus data?", "Konfirmasi Delete", JOptionPane.YES_NO_OPTION
         );
 
+        if(confirm == JOptionPane.YES_OPTION){
+            try {
+                int id = Integer.parseInt(txtId.getText());
+                boolean berhasil = controller.hapus(id);
+                if(berhasil){
+                    JOptionPane.showMessageDialog(this, "Data berhasil dihapus");
+                    loadTable();
+                    clear();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Data gagal dihapus");
+                }
+            } catch(Exception e) {
+                JOptionPane.showMessageDialog(this, "Error : " + e.getMessage());
+            }
+        }
     }
 
-}
+    void cari() {
+        if(Validator.isEmpty(txtId.getText())) {
+            JOptionPane.showMessageDialog(this, "Masukkan ID untuk mencari");
+            return;
+        }
+        int id = Integer.parseInt(txtId.getText());
+        Distribusi d = controller.cari(id);
+        if(d != null){
+            txtJumlah.setText(String.valueOf(d.getJumlahPenerima()));
+            cbStatus.setSelectedItem(d.getStatus());
+            txtKet.setText(d.getKeterangan());
 
+            // Cari item Jadwal di combobox
+            for (int i = 0; i < cbJadwal.getItemCount(); i++) {
+                JadwalDistribusi j = cbJadwal.getItemAt(i);
+                if (j.getIdJadwal() == d.getJadwal().getIdJadwal()) {
+                    cbJadwal.setSelectedIndex(i);
+                    break;
+                }
+            }
+            // Cari item Menu di combobox
+            for (int i = 0; i < cbMenu.getItemCount(); i++) {
+                MenuMakanan m = cbMenu.getItemAt(i);
+                if (m.getIdMenu() == d.getMenu().getIdMenu()) {
+                    cbMenu.setSelectedIndex(i);
+                    break;
+                }
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Data tidak ditemukan");
+        }
+    }
 
-
-    //----------------------------------
-    // CLEAR
-    //----------------------------------
-
-    void clear(){
-
+    void clear() {
         txtId.setText("");
-
         txtJumlah.setText("");
-
         txtKet.setText("");
-
     }
 
-
-
-    //----------------------------------
-    // MAIN
-    //----------------------------------
-
-    public static void main(
-            String[] args){
-
+    public static void main(String[] args) {
         new DistribusiView();
-
     }
-
 }

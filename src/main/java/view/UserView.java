@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package view;
 
 import controller.UserController;
@@ -16,154 +12,58 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.List;
 
-public class UserView
-extends JFrame{
+public class UserView extends JFrame {
 
-    //----------------------------------
-    // CONTROLLER
-    //----------------------------------
-
-    UserController controller =
-            new UserController();
-
-
+    UserController controller = new UserController();
 
     //----------------------------------
     // COMPONENT
     //----------------------------------
+    private JLabel lblId = new JLabel("ID");
+    private JLabel lblNama = new JLabel("Nama");
+    private JLabel lblUsername = new JLabel("Username");
+    private JLabel lblPassword = new JLabel("Password");
+    private JLabel lblRole = new JLabel("Role");
 
-    JLabel lblId =
-            new JLabel("ID");
+    private JTextField txtId = new JTextField();
+    private JTextField txtNama = new JTextField();
+    private JTextField txtUsername = new JTextField();
+    private JTextField txtPassword = new JTextField();
+    
+    private JComboBox<String> cbRole = new JComboBox<>(new String[]{"ADMIN", "PETUGAS"});
 
-    JLabel lblNama =
-            new JLabel("Nama");
+    private JButton btnTambah = new JButton("Tambah");
+    private JButton btnUpdate = new JButton("Update");
+    private JButton btnDelete = new JButton("Delete");
+    private JButton btnCari = new JButton("Cari");
+    private JButton btnClear = new JButton("Clear");
 
-    JLabel lblUsername =
-            new JLabel("Username");
-
-    JLabel lblPassword =
-            new JLabel("Password");
-
-    JLabel lblRole =
-            new JLabel("Role");
-
-
-    JTextField txtId =
-            new JTextField();
-
-    JTextField txtNama =
-            new JTextField();
-
-    JTextField txtUsername =
-            new JTextField();
-
-    JTextField txtPassword =
-            new JTextField();
-
-    JComboBox<String>
-            cbRole=
-
-            new JComboBox<>(
-
-            new String[]{
-
-            "ADMIN",
-
-            "PETUGAS"
-
-            }
-
-            );
-
-
-
-    JButton btnTambah =
-            new JButton("Tambah");
-
-    JButton btnUpdate =
-            new JButton("Update");
-
-    JButton btnDelete =
-            new JButton("Delete");
-
-    JButton btnCari =
-            new JButton("Cari");
-
-    JButton btnClear =
-            new JButton("Clear");
-
-    JTable table =
-            new JTable();
-
-    DefaultTableModel model;
-
-
+    private JTable table = new JTable();
+    private DefaultTableModel model;
 
     //----------------------------------
     // CONSTRUCTOR
     //----------------------------------
-
-    public UserView(){
-    //----------------------------------
-    // CEK ROLE
-    //----------------------------------
-
-    if(
-
-    !Session.getUser()
-
-    .getRole()
-
-    .equalsIgnoreCase(
-            "ADMIN"
-    )
-
-    ){
-
-        JOptionPane.showMessageDialog(
-
-                null,
-
-                "Akses ditolak"
-
-        );
-
-        dispose();
-
-        return;
-
-    }
+    public UserView() {
+        if (!Session.getUser().getRole().equalsIgnoreCase("ADMIN")) {
+            JOptionPane.showMessageDialog(null, "Akses ditolak");
+            dispose();
+            return;
+        }
         initComponents();
-
         loadTable();
-
     }
-
-
 
     //----------------------------------
     // GUI
     //----------------------------------
-
-    private void initComponents(){
-
-        setTitle(
-                "Kelola User"
-        );
-
-        setSize(
-                850,
-                500
-        );
-
-        setLocationRelativeTo(
-                null
-        );
-
-        setLayout(null);
-
-        // Atur latar belakang dan font
-        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
+    private void initComponents() {
+        setTitle("Kelola User");
+        setSize(850, 550);
+        setMinimumSize(new Dimension(750, 480));
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
 
         //----------------------------------
         // HEADER PANEL
@@ -171,538 +71,246 @@ extends JFrame{
         JPanel headerPanel = UIHelper.createHeaderPanel(
                 "KELOLA DATA USER",
                 "Mengelola hak akses pengguna sistem (Admin / Petugas)",
-                850,
                 this,
-                new DashboardView()
+                () -> new DashboardView()
         );
-        add(headerPanel);
+        add(headerPanel, BorderLayout.NORTH);
 
-        // INPUT LABELS & FIELDS (SHIFTED y BY +70)
+        //----------------------------------
+        // CONTENT PANEL (BorderLayout)
+        //----------------------------------
+        JPanel contentPanel = new JPanel(new BorderLayout(15, 15));
+        contentPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
+
+        // UPPER PANEL (Form + Buttons)
+        JPanel upperPanel = new JPanel(new BorderLayout(25, 20));
+        upperPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+
+        // Form Input Panel (GridBagLayout)
+        JPanel formPanel = new JPanel(new GridBagLayout());
+        formPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // Style Labels
         lblId.setFont(UIHelper.FONT_LABEL);
         lblId.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblId.setBounds(30, 100, 80, 25);
-
-        txtId.setFont(UIHelper.FONT_FIELD);
-        txtId.setBounds(120, 100, 150, 28);
-
         lblNama.setFont(UIHelper.FONT_LABEL);
         lblNama.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblNama.setBounds(30, 140, 80, 25);
-
-        txtNama.setFont(UIHelper.FONT_FIELD);
-        txtNama.setBounds(120, 140, 150, 28);
-
         lblUsername.setFont(UIHelper.FONT_LABEL);
         lblUsername.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblUsername.setBounds(30, 180, 80, 25);
-
-        txtUsername.setFont(UIHelper.FONT_FIELD);
-        txtUsername.setBounds(120, 180, 150, 28);
-
         lblPassword.setFont(UIHelper.FONT_LABEL);
         lblPassword.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblPassword.setBounds(30, 220, 80, 25);
-
-        txtPassword.setFont(UIHelper.FONT_FIELD);
-        txtPassword.setBounds(120, 220, 150, 28);
-
         lblRole.setFont(UIHelper.FONT_LABEL);
         lblRole.setForeground(UIHelper.COLOR_TEXT_DARK);
-        lblRole.setBounds(30, 260, 80, 25);
 
+        // Style Input Fields
+        txtId.setFont(UIHelper.FONT_FIELD);
+        txtNama.setFont(UIHelper.FONT_FIELD);
+        txtUsername.setFont(UIHelper.FONT_FIELD);
+        txtPassword.setFont(UIHelper.FONT_FIELD);
         cbRole.setFont(UIHelper.FONT_FIELD);
-        cbRole.setBounds(120, 260, 150, 28);
 
-        add(lblId);
-        add(txtId);
-        add(lblNama);
-        add(txtNama);
-        add(lblUsername);
-        add(txtUsername);
-        add(lblPassword);
-        add(txtPassword);
-        add(lblRole);
-        add(cbRole);
+        // ID
+        gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0.0;
+        formPanel.add(lblId, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtId, gbc);
 
-        //--------------------------------
-        // BUTTONS (SHIFTED y BY +70, STYLED)
-        //--------------------------------
+        // Nama
+        gbc.gridx = 0; gbc.gridy = 1; gbc.weightx = 0.0;
+        formPanel.add(lblNama, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtNama, gbc);
+
+        // Username
+        gbc.gridx = 0; gbc.gridy = 2; gbc.weightx = 0.0;
+        formPanel.add(lblUsername, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtUsername, gbc);
+
+        // Password
+        gbc.gridx = 0; gbc.gridy = 3; gbc.weightx = 0.0;
+        formPanel.add(lblPassword, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(txtPassword, gbc);
+
+        // Role
+        gbc.gridx = 0; gbc.gridy = 4; gbc.weightx = 0.0;
+        formPanel.add(lblRole, gbc);
+        gbc.gridx = 1; gbc.weightx = 1.0;
+        formPanel.add(cbRole, gbc);
+
+        upperPanel.add(formPanel, BorderLayout.CENTER);
+
+        // Buttons Panel (GridLayout)
+        JPanel btnPanel = new JPanel(new GridLayout(2, 3, 10, 10));
+        btnPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+
         UIHelper.styleButton(btnTambah, true);
-        UIHelper.styleButton(btnUpdate, false);
-        UIHelper.styleButton(btnDelete, false);
-        UIHelper.styleButton(btnCari, false);
-        UIHelper.styleButton(btnClear, false);
+        UIHelper.styleButton(btnUpdate, true);
+        UIHelper.styleDangerButton(btnDelete);
+        UIHelper.styleButton(btnCari, true);
+        UIHelper.styleButton(btnClear, true);
 
-        btnTambah.setBounds(350, 110, 100, 32);
-        btnUpdate.setBounds(470, 110, 100, 32);
-        btnDelete.setBounds(590, 110, 100, 32);
-        btnCari.setBounds(350, 160, 100, 32);
-        btnClear.setBounds(470, 160, 100, 32);
+        btnPanel.add(btnTambah);
+        btnPanel.add(btnUpdate);
+        btnPanel.add(btnDelete);
+        btnPanel.add(btnCari);
+        btnPanel.add(btnClear);
+        btnPanel.add(new JLabel("")); // Placeholder grid kosong
 
-        add(btnTambah);
-        add(btnUpdate);
-        add(btnDelete);
-        add(btnCari);
-        add(btnClear);
+        upperPanel.add(btnPanel, BorderLayout.EAST);
+        contentPanel.add(upperPanel, BorderLayout.NORTH);
 
-        //--------------------------------
         // TABLE
-        //--------------------------------
         model = new DefaultTableModel();
         model.addColumn("ID");
         model.addColumn("Nama");
         model.addColumn("Username");
         model.addColumn("Role");
-
         table.setModel(model);
         UIHelper.styleTable(table);
 
         JScrollPane scroll = new JScrollPane(table);
-        scroll.setBounds(30, 330, 790, 120);
-        add(scroll);
+        contentPanel.add(scroll, BorderLayout.CENTER);
 
-        //--------------------------------
-        // EVENT
-        //--------------------------------
+        add(contentPanel, BorderLayout.CENTER);
+
+        //----------------------------------
+        // EVENT LISTENERS
+        //----------------------------------
         btnTambah.addActionListener(e -> tambah());
         btnUpdate.addActionListener(e -> update());
         btnDelete.addActionListener(e -> hapus());
         btnCari.addActionListener(e -> cari());
         btnClear.addActionListener(e -> clear());
 
-        table.addMouseListener(
-        new MouseAdapter(){
+        table.addMouseListener(new MouseAdapter(){
+            @Override
             public void mouseClicked(MouseEvent e){
                 int row = table.getSelectedRow();
-                txtId.setText(model.getValueAt(row,0).toString());
-                txtNama.setText(model.getValueAt(row,1).toString());
-                txtUsername.setText(model.getValueAt(row,2).toString());
+                txtId.setText(model.getValueAt(row, 0).toString());
+                txtNama.setText(model.getValueAt(row, 1).toString());
+                txtUsername.setText(model.getValueAt(row, 2).toString());
             }
-        }
-        );
+        });
 
         setVisible(true);
-
     }
 
-
-
     //----------------------------------
-    // LOAD TABLE
+    // BUSINESS LOGIC METHODS
     //----------------------------------
-
-    void loadTable(){
-
+    void loadTable() {
         model.setRowCount(0);
-
-
-        List<User>
-        list=
-
-        controller
-        .tampilSemua();
-
-
-        for(User u:list){
-
-            model.addRow(
-
-            new Object[]{
-
-            u.getIdUser(),
-
-            u.getNama(),
-
-            u.getUsername(),
-
-            u.getRole()
-
-            }
-
-            );
-
+        List<User> list = controller.tampilSemua();
+        for(User u : list){
+            model.addRow(new Object[]{
+                u.getIdUser(),
+                u.getNama(),
+                u.getUsername(),
+                u.getRole()
+            });
         }
-
     }
 
-
-
-    //----------------------------------
-    // TAMBAH
-    //----------------------------------
-
-    void tambah(){
-
-        if(
-
-        Validator.isEmpty(
-                txtNama.getText()
-        )
-
-        ){
-
-            JOptionPane
-            .showMessageDialog(
-
-            null,
-
-            "Nama kosong"
-
-            );
-
+    void tambah() {
+        if(Validator.isEmpty(txtNama.getText())) {
+            JOptionPane.showMessageDialog(this, "Nama kosong");
             return;
-
         }
+        User u = new User();
+        u.setNama(txtNama.getText());
+        u.setUsername(txtUsername.getText());
+        u.setPassword(txtPassword.getText());
+        u.setRole(cbRole.getSelectedItem().toString());
 
-
-        User u=
-                new User();
-
-
-        u.setNama(
-                txtNama.getText()
-        );
-
-        u.setUsername(
-                txtUsername.getText()
-        );
-
-        u.setPassword(
-                txtPassword.getText()
-        );
-
-        u.setRole(
-
-        cbRole
-        .getSelectedItem()
-        .toString()
-
-        );
-
-
-           boolean berhasil =
-
-               controller.tambah(u);
-
-
-
+        boolean berhasil = controller.tambah(u);
         if(berhasil){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data berhasil ditambah"
-
-            );
-
+            JOptionPane.showMessageDialog(this, "Data berhasil ditambah");
             loadTable();
-
             clear();
-
+        } else {
+            JOptionPane.showMessageDialog(this, "Data gagal ditambah");
         }
-
-        else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data gagal ditambah"
-
-            );
-
-        }
-
-        loadTable();
-
-        clear();
-
     }
 
+    void update() {
+        if(Validator.isEmpty(txtId.getText())) {
+            JOptionPane.showMessageDialog(this, "ID kosong, silakan cari data terlebih dahulu");
+            return;
+        }
+        User u = new User();
+        u.setIdUser(Integer.parseInt(txtId.getText()));
+        u.setNama(txtNama.getText());
+        u.setUsername(txtUsername.getText());
+        u.setPassword(txtPassword.getText());
+        u.setRole(cbRole.getSelectedItem().toString());
 
-
-    //----------------------------------
-    // UPDATE
-    //----------------------------------
-
-    void update(){
-
-        User u=
-                new User();
-
-        u.setIdUser(
-
-        Integer.parseInt(
-
-        txtId.getText()
-
-        )
-
-        );
-
-        u.setNama(
-                txtNama.getText()
-        );
-
-        u.setUsername(
-                txtUsername.getText()
-        );
-
-        u.setPassword(
-                txtPassword.getText()
-        );
-
-        u.setRole(
-
-        cbRole
-        .getSelectedItem()
-        .toString()
-
-        );
-
-
-   
-                boolean berhasil =
-
-              controller.ubah(u);
-
-
-
+        boolean berhasil = controller.ubah(u);
         if(berhasil){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data berhasil diupdate"
-
-            );
-
+            JOptionPane.showMessageDialog(this, "Data berhasil diupdate");
             loadTable();
-
             clear();
-
+        } else {
+            JOptionPane.showMessageDialog(this, "Data gagal diupdate");
         }
-
-        else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data gagal diupdate"
-
-            );
-
-        }
-
-        loadTable();
-
     }
 
-
-
-    //----------------------------------
-    // DELETE
-    //----------------------------------
-
-    void hapus(){
-
-    //---------------------------------
-    // VALIDASI ID
-    //---------------------------------
-
-    if(
-
-    txtId.getText().trim()
-    .isEmpty()
-
-    ){
-
-        JOptionPane.showMessageDialog(
-
-                this,
-
-                "Pilih data terlebih dahulu"
-
+    void hapus() {
+        if(txtId.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data terlebih dahulu");
+            return;
+        }
+        int confirm = JOptionPane.showConfirmDialog(
+            this, "Yakin ingin menghapus data?", "Konfirmasi Delete", JOptionPane.YES_NO_OPTION
         );
 
-        return;
-
-    }
-
-
-
-    //---------------------------------
-    // KONFIRMASI DELETE
-    //---------------------------------
-
-    int confirm =
-
-            JOptionPane
-            .showConfirmDialog(
-
-            this,
-
-            "Yakin ingin menghapus data?",
-
-            "Konfirmasi Delete",
-
-            JOptionPane.YES_NO_OPTION
-
-            );
-
-
-
-    if(confirm == JOptionPane.YES_OPTION){
-
-        try{
-
-            int id =
-
-                    Integer.parseInt(
-
-                    txtId.getText()
-
-                    );
-
-
-
-            boolean berhasil =
-
-                    controller
-                    .hapus(id);
-
-
-
-            if(berhasil){
-
-                JOptionPane.showMessageDialog(
-
-                        this,
-
-                        "Data berhasil dihapus"
-
-                );
-
-                loadTable();
-
-                clear();
-
+        if(confirm == JOptionPane.YES_OPTION){
+            try {
+                int id = Integer.parseInt(txtId.getText());
+                boolean berhasil = controller.hapus(id);
+                if(berhasil){
+                    JOptionPane.showMessageDialog(this, "Data berhasil dihapus");
+                    loadTable();
+                    clear();
+                } else {
+                    JOptionPane.showMessageDialog(this, "Data gagal dihapus");
+                }
+            } catch(Exception e) {
+                JOptionPane.showMessageDialog(this, "Error : " + e.getMessage());
             }
-
-            else{
-
-                JOptionPane.showMessageDialog(
-
-                        this,
-
-                        "Data gagal dihapus"
-
-                );
-
-            }
-
         }
-
-        catch(Exception e){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Error : "
-                    +e.getMessage()
-
-            );
-
-        }
-
     }
 
-}
-
-
-
-    //----------------------------------
-    // CARI
-    //----------------------------------
-
-    void cari(){
-
-        int id=
-
-        Integer.parseInt(
-
-        txtId.getText()
-
-        );
-
-
-        User u=
-
-        controller.cari(id);
-
-
-        if(u!=null){
-
-            txtNama.setText(
-                    u.getNama()
-            );
-
-            txtUsername.setText(
-                    u.getUsername()
-            );
-
-            txtPassword.setText(
-                    u.getPassword()
-            );
-            
+    void cari() {
+        if(Validator.isEmpty(txtId.getText())) {
+            JOptionPane.showMessageDialog(this, "Masukkan ID untuk mencari");
+            return;
         }
-               else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Data tidak ditemukan"
-
-            );
-
+        int id = Integer.parseInt(txtId.getText());
+        User u = controller.cari(id);
+        if(u != null){
+            txtNama.setText(u.getNama());
+            txtUsername.setText(u.getUsername());
+            txtPassword.setText(u.getPassword());
+            cbRole.setSelectedItem(u.getRole());
+        } else {
+            JOptionPane.showMessageDialog(this, "Data tidak ditemukan");
         }
-
     }
 
-
-
-    //----------------------------------
-    // CLEAR
-    //----------------------------------
-
-    void clear(){
-
+    void clear() {
         txtId.setText("");
-
         txtNama.setText("");
-
         txtUsername.setText("");
-
         txtPassword.setText("");
-
     }
 
-
-
-    //----------------------------------
-    // MAIN
-    //----------------------------------
-
-    public static void main(
-            String[] args){
-
+    public static void main(String[] args) {
         new UserView();
-
     }
-
 }

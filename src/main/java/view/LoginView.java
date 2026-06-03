@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package view;
 
 import controller.LoginController;
@@ -16,65 +12,26 @@ import java.awt.event.ActionEvent;
 
 public class LoginView extends JFrame {
 
-    //----------------------------------
-    // COMPONENT
-    //----------------------------------
-
     private JLabel lblUsername;
     private JLabel lblPassword;
-
     private JTextField txtUsername;
     private JPasswordField txtPassword;
-
     private JButton btnLogin;
     private JButton btnExit;
 
-    LoginController controller =
-            new LoginController();
-
-
-
-    //----------------------------------
-    // CONSTRUCTOR
-    //----------------------------------
+    LoginController controller = new LoginController();
 
     public LoginView(){
-
         initComponents();
-
     }
 
-
-
-    //----------------------------------
-    // INIT GUI
-    //----------------------------------
-
     private void initComponents(){
-
-        setTitle(
-                "Login Sistem MBG"
-        );
-
-        setSize(
-                400,
-                300
-        );
-
-        setDefaultCloseOperation(
-                JFrame.EXIT_ON_CLOSE
-        );
-
-        setLocationRelativeTo(
-                null
-        );
-
-        setLayout(
-                null
-        );
-
-        // Atur warna latar belakang modern
-        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
+        setTitle("Login Sistem MBG");
+        setSize(400, 320);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setResizable(false);
+        setLayout(new BorderLayout());
 
         //----------------------------------
         // HEADER PANEL
@@ -82,292 +39,109 @@ public class LoginView extends JFrame {
         JPanel headerPanel = UIHelper.createHeaderPanel(
                 "LOGIN SISTEM MBG",
                 "Program Makan Bergizi Gratis",
-                400,
                 null,
                 null
         );
-        add(headerPanel);
+        add(headerPanel, BorderLayout.NORTH);
 
         //----------------------------------
-        // USERNAME
+        // MAIN CONTENT PANEL (GridBagLayout)
         //----------------------------------
+        JPanel contentPanel = new JPanel(new GridBagLayout());
+        contentPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(20, 40, 10, 40));
 
-        lblUsername =
-                new JLabel(
-                "Username"
-        );
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(8, 5, 8, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        // Username Label
+        lblUsername = new JLabel("Username");
         lblUsername.setFont(UIHelper.FONT_LABEL);
         lblUsername.setForeground(UIHelper.COLOR_TEXT_DARK);
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.weightx = 0.0;
+        contentPanel.add(lblUsername, gbc);
 
-        lblUsername.setBounds(
-                50,
-                100,
-                100,
-                25
-        );
-
-        add(
-                lblUsername
-        );
-
-
-        txtUsername =
-                new JTextField();
+        // Username TextField
+        txtUsername = new JTextField();
         txtUsername.setFont(UIHelper.FONT_FIELD);
+        txtUsername.setPreferredSize(new Dimension(180, 28));
+        gbc.gridx = 1;
+        gbc.weightx = 1.0;
+        contentPanel.add(txtUsername, gbc);
 
-        txtUsername.setBounds(
-                150,
-                100,
-                190,
-                28
-        );
-
-        add(
-                txtUsername
-        );
-
-
-
-        //----------------------------------
-        // PASSWORD
-        //----------------------------------
-
-        lblPassword =
-                new JLabel(
-                "Password"
-        );
+        // Password Label
+        lblPassword = new JLabel("Password");
         lblPassword.setFont(UIHelper.FONT_LABEL);
         lblPassword.setForeground(UIHelper.COLOR_TEXT_DARK);
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.weightx = 0.0;
+        contentPanel.add(lblPassword, gbc);
 
-        lblPassword.setBounds(
-                50,
-                145,
-                100,
-                25
-        );
-
-        add(
-                lblPassword
-        );
-
-
-        txtPassword =
-                new JPasswordField();
+        // Password Field
+        txtPassword = new JPasswordField();
         txtPassword.setFont(UIHelper.FONT_FIELD);
+        txtPassword.setPreferredSize(new Dimension(180, 28));
+        gbc.gridx = 1;
+        gbc.weightx = 1.0;
+        contentPanel.add(txtPassword, gbc);
 
-        txtPassword.setBounds(
-                150,
-                145,
-                190,
-                28
-        );
-
-        add(
-                txtPassword
-        );
-
-
+        add(contentPanel, BorderLayout.CENTER);
 
         //----------------------------------
-        // BUTTON LOGIN
+        // BUTTON PANEL
         //----------------------------------
+        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 10));
+        btnPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        btnPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
 
-        btnLogin =
-                new JButton(
-                "MASUK"
-        );
+        btnLogin = new JButton("MASUK");
         UIHelper.styleButton(btnLogin, true);
+        btnLogin.setPreferredSize(new Dimension(110, 35));
 
-        btnLogin.setBounds(
-                75,
-                205,
-                115,
-                35
-        );
-
-        add(
-                btnLogin
-        );
-
-
-
-        //----------------------------------
-        // BUTTON EXIT
-        //----------------------------------
-
-        btnExit =
-                new JButton(
-                "KELUAR"
-        );
+        btnExit = new JButton("KELUAR");
         UIHelper.styleButton(btnExit, false);
+        btnExit.setPreferredSize(new Dimension(110, 35));
 
-        btnExit.setBounds(
-                210,
-                205,
-                115,
-                35
-        );
+        btnPanel.add(btnLogin);
+        btnPanel.add(btnExit);
 
-        add(
-                btnExit
-        );
-
-
+        add(btnPanel, BorderLayout.SOUTH);
 
         //----------------------------------
-        // EVENT LOGIN
+        // EVENT LISTENERS
         //----------------------------------
-
-        btnLogin.addActionListener(
-
-                (ActionEvent e)
-
-                        -> login()
-
-        );
-
-
-
-        //----------------------------------
-        // EVENT EXIT
-        //----------------------------------
-
-        btnExit.addActionListener(
-
-                e -> System.exit(0)
-
-        );
-
+        btnLogin.addActionListener((ActionEvent e) -> login());
+        btnExit.addActionListener(e -> System.exit(0));
 
         setVisible(true);
-
     }
-
-
-
-    //----------------------------------
-    // LOGIN FUNCTION
-    //----------------------------------
 
     private void login(){
+        String username = txtUsername.getText();
+        String password = String.valueOf(txtPassword.getPassword());
 
-        String username =
-
-                txtUsername
-                .getText();
-
-        String password =
-
-                String.valueOf(
-
-                txtPassword
-                .getPassword()
-
-                );
-
-
-
-        //----------------------------------
-        // VALIDASI
-        //----------------------------------
-
-        if(
-
-                Validator.isEmpty(
-                        username
-                )
-
-                ||
-
-                Validator.isEmpty(
-                        password
-                )
-
-        ){
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Username / Password kosong"
-
-            );
-
+        if (Validator.isEmpty(username) || Validator.isEmpty(password)) {
+            JOptionPane.showMessageDialog(this, "Username / Password kosong");
             return;
-
         }
 
+        User user = controller.login(username, password);
 
-
-        //----------------------------------
-        // CEK LOGIN
-        //----------------------------------
-
-        User user =
-
-                controller.login(
-
-                        username,
-
-                        password
-
-                );
-
-
-
-        if(user != null){
-
-    //----------------------------------
-    // SIMPAN SESSION
-    //----------------------------------
-
-    Session.setUser(user);
-
-
-    JOptionPane.showMessageDialog(
-
-            this,
-
-            "Login berhasil\n"
-
-            +"Role : "
-
-            +user.getRole()
-
-    );
-
-
-    new DashboardView();
-
-    dispose();
-
-}
-
-        else{
-
-            JOptionPane.showMessageDialog(
-
-                    this,
-
-                    "Login gagal"
-
-            );
-
+        if (user != null) {
+            Session.setUser(user);
+            JOptionPane.showMessageDialog(this, "Login berhasil\nRole : " + user.getRole());
+            new DashboardView();
+            dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Login gagal");
         }
-
     }
 
-
-
-    //----------------------------------
-    // MAIN
-    //----------------------------------
-
-    public static void main(
-            String[] args){
-
+    public static void main(String[] args) {
         new LoginView();
-
     }
-
 }

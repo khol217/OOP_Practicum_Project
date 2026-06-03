@@ -60,12 +60,10 @@ public class DashboardView extends JFrame {
     private void initComponents() {
         setTitle("Dashboard MBG");
         setSize(850, 600);
+        setMinimumSize(new Dimension(750, 550));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-        setLayout(null);
-
-        // Atur warna latar belakang modern
-        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
+        setLayout(new BorderLayout());
 
         //--------------------------------
         // HEADER PANEL
@@ -73,101 +71,104 @@ public class DashboardView extends JFrame {
         JPanel headerPanel = UIHelper.createHeaderPanel(
                 "DASHBOARD SISTEM MBG",
                 "Program Makan Bergizi Gratis - Layanan Dashboard Utama",
-                850,
                 null,
                 null
         );
-        add(headerPanel);
+        add(headerPanel, BorderLayout.NORTH);
 
         //--------------------------------
-        // STAT CARDS (ROW 1 & ROW 2)
+        // CONTENT PANEL (BoxLayout Y_AXIS)
         //--------------------------------
+        JPanel contentPanel = new JPanel();
+        contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
+        contentPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(20, 40, 20, 40));
+
+        // 1. STATS SECTION
+        JLabel lblStats = new JLabel("STATISTIK OPERASIONAL");
+        lblStats.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        lblStats.setForeground(UIHelper.COLOR_TEXT_MUTED);
+        lblStats.setAlignmentX(Component.LEFT_ALIGNMENT);
+        contentPanel.add(lblStats);
+        contentPanel.add(Box.createRigidArea(new Dimension(0, 8)));
+
+        JPanel statsGrid = new JPanel(new GridLayout(2, 4, 15, 15));
+        statsGrid.setBackground(UIHelper.COLOR_BG_LIGHT);
+        statsGrid.setMaximumSize(new Dimension(Integer.MAX_VALUE, 160));
+        statsGrid.setAlignmentX(Component.LEFT_ALIGNMENT);
+
         lblSiswa = new StatCard("Total Siswa");
         lblSekolah = new StatCard("Total Sekolah");
         lblMenu = new StatCard("Total Menu");
         lblDistribusi = new StatCard("Total Distribusi");
-
         lblPetugas = new StatCard("Total Petugas");
         lblPenerima = new StatCard("Total Penerima");
         lblPending = new StatCard("Distribusi Pending");
         lblSelesai = new StatCard("Distribusi Selesai");
 
-        // Row 1
-        lblSiswa.setBounds(60, 100, 160, 70);
-        lblSekolah.setBounds(240, 100, 160, 70);
-        lblMenu.setBounds(420, 100, 160, 70);
-        lblDistribusi.setBounds(600, 100, 160, 70);
+        statsGrid.add(lblSiswa);
+        statsGrid.add(lblSekolah);
+        statsGrid.add(lblMenu);
+        statsGrid.add(lblDistribusi);
+        statsGrid.add(lblPetugas);
+        statsGrid.add(lblPenerima);
+        statsGrid.add(lblPending);
+        statsGrid.add(lblSelesai);
 
-        // Row 2
-        lblPetugas.setBounds(60, 190, 160, 70);
-        lblPenerima.setBounds(240, 190, 160, 70);
-        lblPending.setBounds(420, 190, 160, 70);
-        lblSelesai.setBounds(600, 190, 160, 70);
+        contentPanel.add(statsGrid);
+        contentPanel.add(Box.createRigidArea(new Dimension(0, 25)));
 
-        add(lblSiswa);
-        add(lblSekolah);
-        add(lblMenu);
-        add(lblDistribusi);
-        add(lblPetugas);
-        add(lblPenerima);
-        add(lblPending);
-        add(lblSelesai);
-
-        //--------------------------------
-        // SECTION LABEL
-        //--------------------------------
-        JLabel lblMenuTitle = new JLabel("MENU KELOLA & UTILITAS");
+        // 2. NAVIGASI UTAMA SECTION
+        JLabel lblMenuTitle = new JLabel("MENU NAVIGASI KELOLA DATA");
         lblMenuTitle.setFont(new Font("Segoe UI", Font.BOLD, 12));
         lblMenuTitle.setForeground(UIHelper.COLOR_TEXT_MUTED);
-        lblMenuTitle.setBounds(60, 290, 300, 20);
-        add(lblMenuTitle);
+        lblMenuTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+        contentPanel.add(lblMenuTitle);
+        contentPanel.add(Box.createRigidArea(new Dimension(0, 8)));
 
-        JSeparator separator = new JSeparator();
-        separator.setBounds(60, 315, 700, 5);
-        separator.setForeground(UIHelper.COLOR_BORDER);
-        add(separator);
+        JPanel menuGrid = new JPanel(new GridLayout(2, 3, 15, 15));
+        menuGrid.setBackground(UIHelper.COLOR_BG_LIGHT);
+        menuGrid.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
+        menuGrid.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        //--------------------------------
-        // BUTTON MENU
-        //--------------------------------
         btnUser = new JButton("Kelola User");
         btnSekolah = new JButton("Kelola Sekolah");
         btnMenu = new JButton("Kelola Menu");
         btnJadwal = new JButton("Kelola Jadwal");
         btnDistribusi = new JButton("Kelola Distribusi");
-        btnLaporan = new JButton("Laporan Laba/Rugi");
-        btnLogout = new JButton("Logout");
+        btnLaporan = new JButton("Laporan & Statistik");
 
-        // Style Buttons
         UIHelper.styleButton(btnUser, false);
         UIHelper.styleButton(btnSekolah, false);
         UIHelper.styleButton(btnMenu, false);
         UIHelper.styleButton(btnJadwal, false);
         UIHelper.styleButton(btnDistribusi, false);
         UIHelper.styleButton(btnLaporan, false);
+
+        menuGrid.add(btnUser);
+        menuGrid.add(btnSekolah);
+        menuGrid.add(btnMenu);
+        menuGrid.add(btnJadwal);
+        menuGrid.add(btnDistribusi);
+        menuGrid.add(btnLaporan);
+
+        contentPanel.add(menuGrid);
+        contentPanel.add(Box.createRigidArea(new Dimension(0, 30)));
+
+        // 3. LOGOUT BUTTON
+        JPanel logoutWrapper = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        logoutWrapper.setBackground(UIHelper.COLOR_BG_LIGHT);
+        logoutWrapper.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        btnLogout = new JButton("Keluar / Logout");
         UIHelper.styleButton(btnLogout, true);
         btnLogout.setBackground(new Color(0xEF, 0x44, 0x44)); // Merah untuk Logout
+        btnLogout.setPreferredSize(new Dimension(200, 40));
+        logoutWrapper.add(btnLogout);
 
-        // Posisi Button Row 1
-        btnUser.setBounds(60, 335, 220, 45);
-        btnSekolah.setBounds(300, 335, 220, 45);
-        btnMenu.setBounds(540, 335, 220, 45);
+        contentPanel.add(logoutWrapper);
 
-        // Posisi Button Row 2
-        btnJadwal.setBounds(60, 395, 220, 45);
-        btnDistribusi.setBounds(300, 395, 220, 45);
-        btnLaporan.setBounds(540, 395, 220, 45);
-
-        // Logout
-        btnLogout.setBounds(300, 475, 220, 40);
-
-        add(btnUser);
-        add(btnSekolah);
-        add(btnMenu);
-        add(btnJadwal);
-        add(btnDistribusi);
-        add(btnLaporan);
-        add(btnLogout);
+        add(contentPanel, BorderLayout.CENTER);
 
         //--------------------------------
         // EVENT BUTTON
@@ -232,24 +233,27 @@ public class DashboardView extends JFrame {
         private final JLabel lblCardValue;
 
         public StatCard(String titleText) {
-            setLayout(null);
+            setLayout(new BorderLayout());
             setBackground(Color.WHITE);
             setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(UIHelper.COLOR_BORDER, 1, true),
                 BorderFactory.createEmptyBorder(10, 15, 10, 15)
             ));
             
+            JPanel textPanel = new JPanel(new GridLayout(2, 1, 2, 2));
+            textPanel.setOpaque(false);
+
             lblCardTitle = new JLabel(titleText.toUpperCase());
             lblCardTitle.setFont(new Font("Segoe UI", Font.BOLD, 10));
             lblCardTitle.setForeground(UIHelper.COLOR_TEXT_MUTED);
-            lblCardTitle.setBounds(15, 10, 140, 15);
-            add(lblCardTitle);
+            textPanel.add(lblCardTitle);
 
             lblCardValue = new JLabel("-");
             lblCardValue.setFont(new Font("Segoe UI", Font.BOLD, 22));
             lblCardValue.setForeground(UIHelper.COLOR_PRIMARY);
-            lblCardValue.setBounds(15, 25, 140, 35);
-            add(lblCardValue);
+            textPanel.add(lblCardValue);
+
+            add(textPanel, BorderLayout.CENTER);
         }
         
         @Override

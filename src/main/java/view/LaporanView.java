@@ -46,12 +46,10 @@ public class LaporanView extends JFrame {
     void initComponents() {
         setTitle("Laporan MBG");
         setSize(1100, 650);
+        setMinimumSize(new Dimension(900, 520));
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(null);
-
-        // Latar belakang modern
-        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
+        setLayout(new BorderLayout());
 
         //-----------------------------------
         // HEADER PANEL
@@ -59,57 +57,59 @@ public class LaporanView extends JFrame {
         JPanel headerPanel = UIHelper.createHeaderPanel(
                 "LAPORAN DISTRIBUSI & STATISTIK MBG",
                 "Melihat seluruh rekapitulasi data dan riwayat distribusi makanan bergizi gratis",
-                1100,
                 this,
-                new DashboardView()
+                () -> new DashboardView()
         );
-        add(headerPanel);
+        add(headerPanel, BorderLayout.NORTH);
 
         //-----------------------------------
-        // STAT CARDS (ROW 1 & ROW 2)
+        // CONTENT PANEL (BorderLayout)
         //-----------------------------------
+        JPanel contentPanel = new JPanel(new BorderLayout(15, 15));
+        contentPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
+
+        // UPPER PANEL (Stats Grid + Refresh Button)
+        JPanel upperPanel = new JPanel(new BorderLayout(25, 20));
+        upperPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+
+        // Stats Grid (GridLayout 2x4)
+        JPanel statsPanel = new JPanel(new GridLayout(2, 4, 15, 15));
+        statsPanel.setBackground(UIHelper.COLOR_BG_LIGHT);
+
         lblTotalSiswa = new StatCard("Total Siswa");
         lblTotalSekolah = new StatCard("Total Sekolah");
         lblTotalMenu = new StatCard("Total Menu");
         lblTotalDistribusi = new StatCard("Total Distribusi");
-
         lblTotalPetugas = new StatCard("Total Petugas");
         lblPenerima = new StatCard("Total Penerima");
         lblSelesai = new StatCard("Distribusi Selesai");
         lblPending = new StatCard("Distribusi Pending");
 
-        // Row 1
-        lblTotalSiswa.setBounds(40, 100, 180, 65);
-        lblTotalSekolah.setBounds(240, 100, 180, 65);
-        lblTotalMenu.setBounds(440, 100, 180, 65);
-        lblTotalDistribusi.setBounds(640, 100, 180, 65);
+        statsPanel.add(lblTotalSiswa);
+        statsPanel.add(lblTotalSekolah);
+        statsPanel.add(lblTotalMenu);
+        statsPanel.add(lblTotalDistribusi);
+        statsPanel.add(lblTotalPetugas);
+        statsPanel.add(lblPenerima);
+        statsPanel.add(lblSelesai);
+        statsPanel.add(lblPending);
 
-        // Row 2
-        lblTotalPetugas.setBounds(40, 180, 180, 65);
-        lblPenerima.setBounds(240, 180, 180, 65);
-        lblSelesai.setBounds(440, 180, 180, 65);
-        lblPending.setBounds(640, 180, 180, 65);
+        upperPanel.add(statsPanel, BorderLayout.CENTER);
 
-        add(lblTotalSiswa);
-        add(lblTotalSekolah);
-        add(lblTotalMenu);
-        add(lblTotalDistribusi);
-        add(lblTotalPetugas);
-        add(lblPenerima);
-        add(lblSelesai);
-        add(lblPending);
-
-        //-----------------------------------
-        // BUTTON REFRESH
-        //-----------------------------------
+        // Refresh Button Wrapper (GridBagLayout for vertical centering)
+        JPanel refreshWrapper = new JPanel(new GridBagLayout());
+        refreshWrapper.setBackground(UIHelper.COLOR_BG_LIGHT);
+        
         btnRefresh = new JButton("Refresh Data");
         UIHelper.styleButton(btnRefresh, true);
-        btnRefresh.setBounds(860, 135, 180, 40);
-        add(btnRefresh);
+        btnRefresh.setPreferredSize(new Dimension(150, 40));
+        refreshWrapper.add(btnRefresh);
 
-        //-----------------------------------
+        upperPanel.add(refreshWrapper, BorderLayout.EAST);
+        contentPanel.add(upperPanel, BorderLayout.NORTH);
+
         // TABLE
-        //-----------------------------------
         model = new DefaultTableModel();
         model.addColumn("Tanggal");
         model.addColumn("Sekolah");
@@ -121,11 +121,12 @@ public class LaporanView extends JFrame {
         UIHelper.styleTable(table);
 
         JScrollPane scroll = new JScrollPane(table);
-        scroll.setBounds(40, 270, 1000, 310);
-        add(scroll);
+        contentPanel.add(scroll, BorderLayout.CENTER);
+
+        add(contentPanel, BorderLayout.CENTER);
 
         //-----------------------------------
-        // EVENT
+        // EVENT LISTENERS
         //-----------------------------------
         btnRefresh.addActionListener(e -> {
             loadStatistik();
@@ -136,7 +137,7 @@ public class LaporanView extends JFrame {
     }
 
     //-----------------------------------
-    // LOAD STATISTIK
+    // BUSINESS LOGIC METHODS
     //-----------------------------------
     void loadStatistik() {
         lblTotalSiswa.setText("Total Siswa : " + controller.totalSiswa());
@@ -149,9 +150,6 @@ public class LaporanView extends JFrame {
         lblPending.setText("Distribusi Pending : " + controller.distribusiPending());
     }
 
-    //-----------------------------------
-    // LOAD TABLE
-    //-----------------------------------
     void loadTable() {
         model.setRowCount(0);
         List<String[]> data = controller.laporanDistribusi();
@@ -161,31 +159,34 @@ public class LaporanView extends JFrame {
     }
 
     //--------------------------------
-    // NESTED STAT CARD CLASS
+    // NESTED STAT CARD CLASS (RESPONSIVE)
     //--------------------------------
     private static class StatCard extends JPanel {
         private final JLabel lblCardTitle;
         private final JLabel lblCardValue;
 
         public StatCard(String titleText) {
-            setLayout(null);
+            setLayout(new BorderLayout());
             setBackground(Color.WHITE);
             setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(UIHelper.COLOR_BORDER, 1, true),
                 BorderFactory.createEmptyBorder(8, 12, 8, 12)
             ));
             
+            JPanel textPanel = new JPanel(new GridLayout(2, 1, 2, 2));
+            textPanel.setOpaque(false);
+
             lblCardTitle = new JLabel(titleText.toUpperCase());
             lblCardTitle.setFont(new Font("Segoe UI", Font.BOLD, 9));
             lblCardTitle.setForeground(UIHelper.COLOR_TEXT_MUTED);
-            lblCardTitle.setBounds(15, 8, 150, 15);
-            add(lblCardTitle);
+            textPanel.add(lblCardTitle);
 
             lblCardValue = new JLabel("-");
             lblCardValue.setFont(new Font("Segoe UI", Font.BOLD, 18));
             lblCardValue.setForeground(UIHelper.COLOR_PRIMARY);
-            lblCardValue.setBounds(15, 23, 150, 30);
-            add(lblCardValue);
+            textPanel.add(lblCardValue);
+
+            add(textPanel, BorderLayout.CENTER);
         }
         
         @Override
@@ -216,9 +217,6 @@ public class LaporanView extends JFrame {
         }
     }
 
-    //-----------------------------------
-    // MAIN
-    //-----------------------------------
     public static void main(String[] args) {
         new LaporanView();
     }

@@ -103,6 +103,18 @@ public class UIHelper {
     }
 
     /**
+     * Menerapkan gaya visual pada JButton untuk aksi berbahaya (seperti Hapus / Keluar).
+     */
+    public static void styleDangerButton(JButton button) {
+        button.setFont(FONT_BUTTON);
+        button.setFocusPainted(false);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.putClientProperty("JButton.buttonType", "accent");
+        button.setBackground(new Color(0xEF, 0x44, 0x44)); // Red 500
+        button.setForeground(Color.WHITE);
+    }
+
+    /**
      * Menerapkan gaya visual pada JTable.
      */
     public static void styleTable(JTable table) {
@@ -128,51 +140,58 @@ public class UIHelper {
     }
 
     /**
-     * Membuat Panel Header modern dengan gradasi latar belakang dan informasi judul.
+     * Membuat Panel Header modern yang responsif dengan gradasi dinamis.
      */
-    public static JPanel createHeaderPanel(String title, String subtitle, int width, JFrame currentFrame, JFrame backFrame) {
-        JPanel headerPanel = new JPanel() {
+    public static JPanel createHeaderPanel(String title, String subtitle, JFrame currentFrame, Runnable backAction) {
+        JPanel headerPanel = new JPanel(new BorderLayout(10, 10)) {
             @Override
             protected void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D g2d = (Graphics2D) g;
                 g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                // Gradasi dari Teal gelap ke Teal primer
-                GradientPaint gp = new GradientPaint(0, 0, COLOR_PRIMARY_DARK, width, 0, COLOR_PRIMARY);
+                // Gradasi dari Teal gelap ke Teal primer secara dinamis berdasarkan lebar panel saat ini
+                GradientPaint gp = new GradientPaint(0, 0, COLOR_PRIMARY_DARK, getWidth(), 0, COLOR_PRIMARY);
                 g2d.setPaint(gp);
                 g2d.fillRect(0, 0, getWidth(), getHeight());
             }
         };
-        headerPanel.setLayout(null);
-        headerPanel.setBounds(0, 0, width, 70);
+        headerPanel.setPreferredSize(new Dimension(100, 70));
+        headerPanel.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
 
-        // Judul halaman
+        // Panel Teks Judul & Subtitle
+        JPanel textPanel = new JPanel(new GridLayout(2, 1, 2, 2));
+        textPanel.setOpaque(false);
+
         JLabel lblTitle = new JLabel(title);
         lblTitle.setFont(FONT_TITLE);
         lblTitle.setForeground(Color.WHITE);
-        lblTitle.setBounds(30, 12, 500, 25);
-        headerPanel.add(lblTitle);
+        textPanel.add(lblTitle);
 
-        // Subtitle halaman
         JLabel lblSub = new JLabel(subtitle);
         lblSub.setFont(FONT_SUBTITLE);
         lblSub.setForeground(new Color(0xCC, 0xFB, 0xF1)); // Teal terang
-        lblSub.setBounds(30, 36, 500, 20);
-        headerPanel.add(lblSub);
+        textPanel.add(lblSub);
 
-        // Tombol Kembali (jika ada frame tujuan)
-        if (backFrame != null && currentFrame != null) {
+        headerPanel.add(textPanel, BorderLayout.CENTER);
+
+        // Tombol Kembali
+        if (backAction != null && currentFrame != null) {
             JButton btnBack = new JButton("← Kembali");
             styleButton(btnBack, false);
             btnBack.setBackground(COLOR_PRIMARY_DARK);
             btnBack.setForeground(Color.WHITE);
             btnBack.setBorder(BorderFactory.createLineBorder(new Color(0x14, 0xB8, 0xA6), 1, true));
-            btnBack.setBounds(width - 150, 18, 120, 32);
+            
+            // Wrapper agar tombol berada di tengah vertikal
+            JPanel btnWrapper = new JPanel(new GridBagLayout());
+            btnWrapper.setOpaque(false);
+            btnWrapper.add(btnBack);
+
             btnBack.addActionListener((ActionEvent e) -> {
-                backFrame.setVisible(true);
+                backAction.run();
                 currentFrame.dispose();
             });
-            headerPanel.add(btnBack);
+            headerPanel.add(btnWrapper, BorderLayout.EAST);
         }
 
         return headerPanel;
