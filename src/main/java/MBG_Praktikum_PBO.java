@@ -8,48 +8,14 @@
  *
  * @author muham
  */
-import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
-
+import helper.UIHelper;
 import view.LoginView;
 
 public class MBG_Praktikum_PBO {
 
      public static void main(String[] args) {
 
-        try {
-
-            // memakai tampilan native OS
-            UIManager.setLookAndFeel(
-
-            UIManager
-            .getSystemLookAndFeelClassName()
-
-            );
-
-        }
-
-        catch(
-
-        ClassNotFoundException |
-
-        InstantiationException |
-
-        IllegalAccessException |
-
-        UnsupportedLookAndFeelException e
-
-        ){
-
-            System.out.println(
-
-            "Look and Feel gagal : "
-
-            + e.getMessage()
-
-            );
-
-        }
+        UIHelper.setupLookAndFeel();
 
 
 

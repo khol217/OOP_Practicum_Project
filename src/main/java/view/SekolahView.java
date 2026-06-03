@@ -7,9 +7,11 @@ package view;
 import controller.SekolahController;
 import helper.Validator;
 import model.Sekolah;
+import helper.UIHelper;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
@@ -77,9 +79,6 @@ public class SekolahView extends JFrame {
 
     JButton btnClear =
             new JButton("Clear");
-    
-        JButton btnKembali =
-        new JButton("Kembali");
 
 
     JTable table =
@@ -124,218 +123,135 @@ public class SekolahView extends JFrame {
 
         setLayout(null);
 
+        // Atur latar belakang dan font
+        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
 
+        //----------------------------------
+        // HEADER PANEL
+        //----------------------------------
+        JPanel headerPanel = UIHelper.createHeaderPanel(
+                "KELOLA DATA SEKOLAH",
+                "Mengelola daftar sekolah penerima program Makan Bergizi Gratis",
+                950,
+                this,
+                new DashboardView()
+        );
+        add(headerPanel);
 
         //---------------------------------
-        // INPUT
+        // INPUT (SHIFTED y BY +70)
         //---------------------------------
+        lblId.setFont(UIHelper.FONT_LABEL);
+        lblId.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblId.setBounds(30, 100, 100, 25);
 
-        lblId.setBounds(
-                30,30,100,25);
+        txtId.setFont(UIHelper.FONT_FIELD);
+        txtId.setBounds(180, 100, 200, 28);
 
-        txtId.setBounds(
-                180,30,200,25);
+        lblNama.setFont(UIHelper.FONT_LABEL);
+        lblNama.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblNama.setBounds(30, 140, 120, 25);
 
+        txtNama.setFont(UIHelper.FONT_FIELD);
+        txtNama.setBounds(180, 140, 220, 28);
 
+        lblAlamat.setFont(UIHelper.FONT_LABEL);
+        lblAlamat.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblAlamat.setBounds(30, 180, 120, 25);
 
-        lblNama.setBounds(
-                30,70,120,25);
-
-        txtNama.setBounds(
-                180,70,220,25);
-
-
-
-        lblAlamat.setBounds(
-                30,110,120,25);
+        txtAlamat.setFont(UIHelper.FONT_FIELD);
+        txtAlamat.setLineWrap(true);
+        txtAlamat.setWrapStyleWord(true);
 
         JScrollPane alamatScroll =
                 new JScrollPane(
                         txtAlamat
                 );
+        alamatScroll.setBounds(180, 180, 220, 70);
 
-        alamatScroll.setBounds(
-                180,
-                110,
-                220,
-                70
-        );
+        lblKecamatan.setFont(UIHelper.FONT_LABEL);
+        lblKecamatan.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblKecamatan.setBounds(30, 270, 120, 25);
 
+        txtKecamatan.setFont(UIHelper.FONT_FIELD);
+        txtKecamatan.setBounds(180, 270, 220, 28);
 
+        lblPJ.setFont(UIHelper.FONT_LABEL);
+        lblPJ.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblPJ.setBounds(30, 310, 150, 25);
 
-        lblKecamatan.setBounds(
-                30,200,120,25);
-
-        txtKecamatan.setBounds(
-                180,200,220,25);
-
-
-
-        lblPJ.setBounds(
-                30,240,150,25);
-
-        txtPJ.setBounds(
-                180,240,220,25);
-
-
+        txtPJ.setFont(UIHelper.FONT_FIELD);
+        txtPJ.setBounds(180, 310, 220, 28);
 
         add(lblId);
         add(txtId);
-
         add(lblNama);
         add(txtNama);
-
         add(lblAlamat);
         add(alamatScroll);
-
         add(lblKecamatan);
         add(txtKecamatan);
-
         add(lblPJ);
         add(txtPJ);
 
-
-
         //---------------------------------
-        // BUTTON
+        // BUTTONS (SHIFTED y BY +70, STYLED)
         //---------------------------------
+        UIHelper.styleButton(btnTambah, true);
+        UIHelper.styleButton(btnUpdate, false);
+        UIHelper.styleButton(btnDelete, false);
+        UIHelper.styleButton(btnCari, false);
+        UIHelper.styleButton(btnClear, false);
 
-        btnTambah.setBounds(
-                500,40,100,30);
-
-        btnUpdate.setBounds(
-                620,40,100,30);
-
-        btnDelete.setBounds(
-                740,40,100,30);
-
-        btnCari.setBounds(
-                500,90,100,30);
-
-        btnClear.setBounds(
-                620,90,100,30);
-
-
+        btnTambah.setBounds(500, 110, 100, 32);
+        btnUpdate.setBounds(620, 110, 100, 32);
+        btnDelete.setBounds(740, 110, 100, 32);
+        btnCari.setBounds(500, 160, 100, 32);
+        btnClear.setBounds(620, 160, 100, 32);
 
         add(btnTambah);
         add(btnUpdate);
-
         add(btnDelete);
         add(btnCari);
-
         add(btnClear);
-
-              btnKembali.setBounds(
- 740,90,100,30
-);
-
-add(btnKembali);
 
         //---------------------------------
         // TABLE
         //---------------------------------
-
-        model =
-                new DefaultTableModel();
-
+        model = new DefaultTableModel();
         model.addColumn("ID");
-
         model.addColumn("Nama");
-
         model.addColumn("Alamat");
-
         model.addColumn("Kecamatan");
-
         model.addColumn("Penanggung Jawab");
 
-
         table.setModel(model);
+        UIHelper.styleTable(table);
 
-
-        JScrollPane scroll =
-                new JScrollPane(
-                        table
-                );
-
-        scroll.setBounds(
-                30,
-                330,
-                850,
-                180
-        );
-
+        JScrollPane scroll = new JScrollPane(table);
+        scroll.setBounds(30, 400, 890, 140);
         add(scroll);
-
-
 
         //---------------------------------
         // EVENT
         //---------------------------------
-
-        btnTambah.addActionListener(
-                e -> tambah()
-        );
-
-        btnUpdate.addActionListener(
-                e -> update()
-        );
-
-        btnDelete.addActionListener(
-                e -> hapus()
-        );
-
-        btnCari.addActionListener(
-                e -> cari()
-        );
-
-        btnClear.addActionListener(
-                e -> clear()
-        );
-        
-                btnKembali.addActionListener(e -> {
-
-    new DashboardView();
-
-    dispose();
-
-});
-
+        btnTambah.addActionListener(e -> tambah());
+        btnUpdate.addActionListener(e -> update());
+        btnDelete.addActionListener(e -> hapus());
+        btnCari.addActionListener(e -> cari());
+        btnClear.addActionListener(e -> clear());
 
         table.addMouseListener(
-
         new MouseAdapter(){
-
-            public void mouseClicked(
-                    MouseEvent e){
-
-                int row =
-                        table.getSelectedRow();
-
-                txtId.setText(
-                model.getValueAt(row,0)
-                .toString());
-
-                txtNama.setText(
-                model.getValueAt(row,1)
-                .toString());
-
-                txtAlamat.setText(
-                model.getValueAt(row,2)
-                .toString());
-
-                txtKecamatan.setText(
-                model.getValueAt(row,3)
-                .toString());
-
-                txtPJ.setText(
-                model.getValueAt(row,4)
-                .toString());
-
+            public void mouseClicked(MouseEvent e){
+                int row = table.getSelectedRow();
+                txtId.setText(model.getValueAt(row,0).toString());
+                txtNama.setText(model.getValueAt(row,1).toString());
+                txtAlamat.setText(model.getValueAt(row,2).toString());
+                txtKecamatan.setText(model.getValueAt(row,3).toString());
+                txtPJ.setText(model.getValueAt(row,4).toString());
             }
-
         });
-
-
 
         setVisible(true);
 

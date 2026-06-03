@@ -7,9 +7,11 @@ package view;
 import controller.MenuController;
 import helper.Validator;
 import model.MenuMakanan;
+import helper.UIHelper;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
@@ -91,10 +93,6 @@ public class MenuView extends JFrame{
 
     JButton btnClear =
             new JButton("Clear");
-    
-       JButton btnKembali =
-        new JButton("Kembali");
-
 
 
     JTable table =
@@ -137,129 +135,113 @@ public class MenuView extends JFrame{
 
         setLayout(null);
 
+        // Atur latar belakang dan font
+        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
 
+        //----------------------------------
+        // HEADER PANEL
+        //----------------------------------
+        JPanel headerPanel = UIHelper.createHeaderPanel(
+                "KELOLA MENU MAKANAN",
+                "Mengelola daftar menu makanan sehat beserta rincian kandungan gizinya",
+                1000,
+                this,
+                new DashboardView()
+        );
+        add(headerPanel);
 
-        lblId.setBounds(
-                30,30,120,25);
+        //---------------------------------
+        // INPUT (SHIFTED y BY +70)
+        //---------------------------------
+        lblId.setFont(UIHelper.FONT_LABEL);
+        lblId.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblId.setBounds(30, 100, 120, 25);
 
-        txtId.setBounds(
-                170,30,200,25);
+        txtId.setFont(UIHelper.FONT_FIELD);
+        txtId.setBounds(170, 100, 200, 28);
 
+        lblNama.setFont(UIHelper.FONT_LABEL);
+        lblNama.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblNama.setBounds(30, 140, 120, 25);
 
+        txtNama.setFont(UIHelper.FONT_FIELD);
+        txtNama.setBounds(170, 140, 200, 28);
 
-        lblNama.setBounds(
-                30,70,120,25);
+        lblKalori.setFont(UIHelper.FONT_LABEL);
+        lblKalori.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblKalori.setBounds(30, 180, 120, 25);
 
-        txtNama.setBounds(
-                170,70,200,25);
+        txtKalori.setFont(UIHelper.FONT_FIELD);
+        txtKalori.setBounds(170, 180, 200, 28);
 
+        lblProtein.setFont(UIHelper.FONT_LABEL);
+        lblProtein.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblProtein.setBounds(30, 220, 120, 25);
 
+        txtProtein.setFont(UIHelper.FONT_FIELD);
+        txtProtein.setBounds(170, 220, 200, 28);
 
-        lblKalori.setBounds(
-                30,110,120,25);
+        lblKarbo.setFont(UIHelper.FONT_LABEL);
+        lblKarbo.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblKarbo.setBounds(30, 260, 120, 25);
 
-        txtKalori.setBounds(
-                170,110,200,25);
+        txtKarbo.setFont(UIHelper.FONT_FIELD);
+        txtKarbo.setBounds(170, 260, 200, 28);
 
+        lblLemak.setFont(UIHelper.FONT_LABEL);
+        lblLemak.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblLemak.setBounds(30, 300, 120, 25);
 
+        txtLemak.setFont(UIHelper.FONT_FIELD);
+        txtLemak.setBounds(170, 300, 200, 28);
 
-        lblProtein.setBounds(
-                30,150,120,25);
+        lblTanggal.setFont(UIHelper.FONT_LABEL);
+        lblTanggal.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblTanggal.setBounds(30, 340, 120, 25);
 
-        txtProtein.setBounds(
-                170,150,200,25);
-
-
-
-        lblKarbo.setBounds(
-                30,190,120,25);
-
-        txtKarbo.setBounds(
-                170,190,200,25);
-
-
-
-        lblLemak.setBounds(
-                30,230,120,25);
-
-        txtLemak.setBounds(
-                170,230,200,25);
-
-
-
-        lblTanggal.setBounds(
-                30,270,120,25);
-
-        txtTanggal.setBounds(
-                170,270,200,25);
-
-
+        txtTanggal.setFont(UIHelper.FONT_FIELD);
+        txtTanggal.setBounds(170, 340, 200, 28);
 
         add(lblId);
         add(txtId);
-
         add(lblNama);
         add(txtNama);
-
         add(lblKalori);
         add(txtKalori);
-
         add(lblProtein);
         add(txtProtein);
-
         add(lblKarbo);
         add(txtKarbo);
-
         add(lblLemak);
         add(txtLemak);
-
         add(lblTanggal);
         add(txtTanggal);
 
-
-
         //---------------------------------
-        // BUTTON
+        // BUTTONS (SHIFTED y BY +70, STYLED)
         //---------------------------------
+        UIHelper.styleButton(btnTambah, true);
+        UIHelper.styleButton(btnUpdate, false);
+        UIHelper.styleButton(btnDelete, false);
+        UIHelper.styleButton(btnCari, false);
+        UIHelper.styleButton(btnClear, false);
 
-        btnTambah.setBounds(
-                500,40,100,30);
-
-        btnUpdate.setBounds(
-                620,40,100,30);
-
-        btnDelete.setBounds(
-                740,40,100,30);
-
-        btnCari.setBounds(
-                500,90,100,30);
-
-        btnClear.setBounds(
-                620,90,100,30);
-
-
+        btnTambah.setBounds(500, 110, 100, 32);
+        btnUpdate.setBounds(620, 110, 100, 32);
+        btnDelete.setBounds(740, 110, 100, 32);
+        btnCari.setBounds(500, 160, 100, 32);
+        btnClear.setBounds(620, 160, 100, 32);
 
         add(btnTambah);
         add(btnUpdate);
-
         add(btnDelete);
         add(btnCari);
-
         add(btnClear);
-
-                      btnKembali.setBounds(
- 740,90,100,30
-);
-
-add(btnKembali);
 
         //---------------------------------
         // TABLE
         //---------------------------------
-
-        model =
-                new DefaultTableModel();
-
+        model = new DefaultTableModel();
         model.addColumn("ID");
         model.addColumn("Nama");
         model.addColumn("Kalori");
@@ -268,101 +250,34 @@ add(btnKembali);
         model.addColumn("Lemak");
         model.addColumn("Tanggal");
 
-
-
         table.setModel(model);
+        UIHelper.styleTable(table);
 
-
-        JScrollPane scroll =
-                new JScrollPane(
-                        table
-                );
-
-        scroll.setBounds(
-                30,
-                350,
-                900,
-                180
-        );
-
+        JScrollPane scroll = new JScrollPane(table);
+        scroll.setBounds(30, 420, 940, 130);
         add(scroll);
-
-
 
         //---------------------------------
         // EVENT
         //---------------------------------
-
-        btnTambah.addActionListener(
-                e->tambah()
-        );
-
-        btnUpdate.addActionListener(
-                e->update()
-        );
-
-        btnDelete.addActionListener(
-                e->hapus()
-        );
-
-        btnCari.addActionListener(
-                e->cari()
-        );
-
-        btnClear.addActionListener(
-                e->clear()
-        );
-        
-                        btnKembali.addActionListener(e -> {
-
-    new DashboardView();
-
-    dispose();
-
-});
-
-
+        btnTambah.addActionListener(e->tambah());
+        btnUpdate.addActionListener(e->update());
+        btnDelete.addActionListener(e->hapus());
+        btnCari.addActionListener(e->cari());
+        btnClear.addActionListener(e->clear());
 
         table.addMouseListener(
-
         new MouseAdapter(){
-
-            public void mouseClicked(
-                    MouseEvent e){
-
-                int row =
-                        table.getSelectedRow();
-
-                txtId.setText(
-                model.getValueAt(row,0)
-                .toString());
-
-                txtNama.setText(
-                model.getValueAt(row,1)
-                .toString());
-
-                txtKalori.setText(
-                model.getValueAt(row,2)
-                .toString());
-
-                txtProtein.setText(
-                model.getValueAt(row,3)
-                .toString());
-
-                txtKarbo.setText(
-                model.getValueAt(row,4)
-                .toString());
-
-                txtLemak.setText(
-                model.getValueAt(row,5)
-                .toString());
-
-                txtTanggal.setText(
-                model.getValueAt(row,6)
-                .toString());
-
+            public void mouseClicked(MouseEvent e){
+                int row = table.getSelectedRow();
+                txtId.setText(model.getValueAt(row,0).toString());
+                txtNama.setText(model.getValueAt(row,1).toString());
+                txtKalori.setText(model.getValueAt(row,2).toString());
+                txtProtein.setText(model.getValueAt(row,3).toString());
+                txtKarbo.setText(model.getValueAt(row,4).toString());
+                txtLemak.setText(model.getValueAt(row,5).toString());
+                txtTanggal.setText(model.getValueAt(row,6).toString());
             }
-
         });
 
         setVisible(true);

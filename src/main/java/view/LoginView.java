@@ -8,6 +8,7 @@ import controller.LoginController;
 import helper.Validator;
 import model.User;
 import helper.Session;
+import helper.UIHelper;
 
 import javax.swing.*;
 import java.awt.*;
@@ -18,8 +19,6 @@ public class LoginView extends JFrame {
     //----------------------------------
     // COMPONENT
     //----------------------------------
-
-    private JLabel lblTitle;
 
     private JLabel lblUsername;
     private JLabel lblPassword;
@@ -74,37 +73,20 @@ public class LoginView extends JFrame {
                 null
         );
 
-
+        // Atur warna latar belakang modern
+        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
 
         //----------------------------------
-        // TITLE
+        // HEADER PANEL
         //----------------------------------
-
-        lblTitle =
-                new JLabel(
-                "LOGIN SISTEM MBG"
+        JPanel headerPanel = UIHelper.createHeaderPanel(
+                "LOGIN SISTEM MBG",
+                "Program Makan Bergizi Gratis",
+                400,
+                null,
+                null
         );
-
-        lblTitle.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        20
-                )
-        );
-
-        lblTitle.setBounds(
-                95,
-                20,
-                250,
-                30
-        );
-
-        add(
-                lblTitle
-        );
-
-
+        add(headerPanel);
 
         //----------------------------------
         // USERNAME
@@ -114,10 +96,12 @@ public class LoginView extends JFrame {
                 new JLabel(
                 "Username"
         );
+        lblUsername.setFont(UIHelper.FONT_LABEL);
+        lblUsername.setForeground(UIHelper.COLOR_TEXT_DARK);
 
         lblUsername.setBounds(
                 50,
-                80,
+                100,
                 100,
                 25
         );
@@ -129,12 +113,13 @@ public class LoginView extends JFrame {
 
         txtUsername =
                 new JTextField();
+        txtUsername.setFont(UIHelper.FONT_FIELD);
 
         txtUsername.setBounds(
                 150,
-                80,
-                180,
-                25
+                100,
+                190,
+                28
         );
 
         add(
@@ -151,10 +136,12 @@ public class LoginView extends JFrame {
                 new JLabel(
                 "Password"
         );
+        lblPassword.setFont(UIHelper.FONT_LABEL);
+        lblPassword.setForeground(UIHelper.COLOR_TEXT_DARK);
 
         lblPassword.setBounds(
                 50,
-                120,
+                145,
                 100,
                 25
         );
@@ -166,12 +153,13 @@ public class LoginView extends JFrame {
 
         txtPassword =
                 new JPasswordField();
+        txtPassword.setFont(UIHelper.FONT_FIELD);
 
         txtPassword.setBounds(
                 150,
-                120,
-                180,
-                25
+                145,
+                190,
+                28
         );
 
         add(
@@ -186,13 +174,14 @@ public class LoginView extends JFrame {
 
         btnLogin =
                 new JButton(
-                "LOGIN"
+                "MASUK"
         );
+        UIHelper.styleButton(btnLogin, true);
 
         btnLogin.setBounds(
-                80,
-                190,
-                100,
+                75,
+                205,
+                115,
                 35
         );
 
@@ -208,13 +197,14 @@ public class LoginView extends JFrame {
 
         btnExit =
                 new JButton(
-                "EXIT"
+                "KELUAR"
         );
+        UIHelper.styleButton(btnExit, false);
 
         btnExit.setBounds(
                 210,
-                190,
-                100,
+                205,
+                115,
                 35
         );
 

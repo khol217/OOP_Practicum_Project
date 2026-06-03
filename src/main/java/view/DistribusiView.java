@@ -11,10 +11,12 @@ import controller.MenuController;
 import model.Distribusi;
 import model.JadwalDistribusi;
 import model.MenuMakanan;
+import helper.UIHelper;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-
+import java.awt.Component;
+import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -117,10 +119,6 @@ extends JFrame{
 
     JButton btnClear =
             new JButton("Clear");
-    
-          JButton btnKembali =
-        new JButton("Kembali");
-
 
 
     JTable table =
@@ -169,230 +167,141 @@ extends JFrame{
 
         setLayout(null);
 
-
+        // Atur latar belakang dan font
+        getContentPane().setBackground(UIHelper.COLOR_BG_LIGHT);
 
         //----------------------------------
-        // INPUT
+        // HEADER PANEL
         //----------------------------------
+        JPanel headerPanel = UIHelper.createHeaderPanel(
+                "KELOLA REALISASI DISTRIBUSI",
+                "Mencatat laporan dan status pengiriman makanan bergizi",
+                1000,
+                this,
+                new DashboardView()
+        );
+        add(headerPanel);
 
-        lblId.setBounds(
-                30,30,100,25);
+        //----------------------------------
+        // INPUT (SHIFTED y BY +70)
+        //----------------------------------
+        lblId.setFont(UIHelper.FONT_LABEL);
+        lblId.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblId.setBounds(30, 100, 100, 25);
 
-        txtId.setBounds(
-                170,30,200,25);
+        txtId.setFont(UIHelper.FONT_FIELD);
+        txtId.setBounds(170, 100, 200, 28);
 
+        lblJadwal.setFont(UIHelper.FONT_LABEL);
+        lblJadwal.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblJadwal.setBounds(30, 140, 100, 25);
 
+        cbJadwal.setFont(UIHelper.FONT_FIELD);
+        cbJadwal.setBounds(170, 140, 250, 28);
 
-        lblJadwal.setBounds(
-                30,70,100,25);
+        lblMenu.setFont(UIHelper.FONT_LABEL);
+        lblMenu.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblMenu.setBounds(30, 180, 100, 25);
 
-        cbJadwal.setBounds(
-                170,70,250,25);
+        cbMenu.setFont(UIHelper.FONT_FIELD);
+        cbMenu.setBounds(170, 180, 250, 28);
 
+        lblJumlah.setFont(UIHelper.FONT_LABEL);
+        lblJumlah.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblJumlah.setBounds(30, 220, 120, 25);
 
+        txtJumlah.setFont(UIHelper.FONT_FIELD);
+        txtJumlah.setBounds(170, 220, 200, 28);
 
-        lblMenu.setBounds(
-                30,110,100,25);
+        lblStatus.setFont(UIHelper.FONT_LABEL);
+        lblStatus.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblStatus.setBounds(30, 260, 100, 25);
 
-        cbMenu.setBounds(
-                170,110,250,25);
+        cbStatus.setFont(UIHelper.FONT_FIELD);
+        cbStatus.setBounds(170, 260, 200, 28);
 
+        lblKet.setFont(UIHelper.FONT_LABEL);
+        lblKet.setForeground(UIHelper.COLOR_TEXT_DARK);
+        lblKet.setBounds(30, 300, 100, 25);
 
-
-        lblJumlah.setBounds(
-                30,150,120,25);
-
-        txtJumlah.setBounds(
-                170,150,200,25);
-
-
-
-        lblStatus.setBounds(
-                30,190,100,25);
-
-        cbStatus.setBounds(
-                170,190,200,25);
-
-
-
-        lblKet.setBounds(
-                30,230,100,25);
-
+        txtKet.setFont(UIHelper.FONT_FIELD);
+        txtKet.setLineWrap(true);
+        txtKet.setWrapStyleWord(true);
 
         JScrollPane ketScroll =
                 new JScrollPane(
                         txtKet
                 );
-
-        ketScroll.setBounds(
-                170,
-                230,
-                250,
-                80
-        );
-
-
+        ketScroll.setBounds(170, 300, 250, 80);
 
         add(lblId);
         add(txtId);
-
         add(lblJadwal);
         add(cbJadwal);
-
         add(lblMenu);
         add(cbMenu);
-
         add(lblJumlah);
         add(txtJumlah);
-
         add(lblStatus);
         add(cbStatus);
-
         add(lblKet);
         add(ketScroll);
 
-
-
         //----------------------------------
-        // BUTTON
+        // BUTTONS (SHIFTED y BY +70, STYLED)
         //----------------------------------
+        UIHelper.styleButton(btnTambah, true);
+        UIHelper.styleButton(btnUpdate, false);
+        UIHelper.styleButton(btnDelete, false);
+        UIHelper.styleButton(btnCari, false);
+        UIHelper.styleButton(btnClear, false);
 
-        btnTambah.setBounds(
-                500,40,100,30);
-
-        btnUpdate.setBounds(
-                620,40,100,30);
-
-        btnDelete.setBounds(
-                740,40,100,30);
-
-        btnCari.setBounds(
-                500,90,100,30);
-
-        btnClear.setBounds(
-                620,90,100,30);
-
-
+        btnTambah.setBounds(500, 110, 100, 32);
+        btnUpdate.setBounds(620, 110, 100, 32);
+        btnDelete.setBounds(740, 110, 100, 32);
+        btnCari.setBounds(500, 160, 100, 32);
+        btnClear.setBounds(620, 160, 100, 32);
 
         add(btnTambah);
         add(btnUpdate);
-
         add(btnDelete);
         add(btnCari);
-
         add(btnClear);
-        
-                                      btnKembali.setBounds(
- 740,90,100,30
-);
-
-add(btnKembali);
-
-
 
         //----------------------------------
         // TABLE
         //----------------------------------
-
-        model=
-        new DefaultTableModel();
-
+        model= new DefaultTableModel();
         model.addColumn("ID");
-
         model.addColumn("Jadwal");
-
         model.addColumn("Menu");
-
         model.addColumn("Jumlah");
-
         model.addColumn("Status");
-
         model.addColumn("Keterangan");
 
-
         table.setModel(model);
+        UIHelper.styleTable(table);
 
-
-        JScrollPane scroll=
-                new JScrollPane(
-                        table
-                );
-
-        scroll.setBounds(
-                30,
-                360,
-                900,
-                170
-        );
-
+        JScrollPane scroll = new JScrollPane(table);
+        scroll.setBounds(30, 420, 940, 130);
         add(scroll);
-
-
 
         //----------------------------------
         // EVENT
         //----------------------------------
-
-        btnTambah
-        .addActionListener(
-                e->tambah()
-        );
-
-        btnUpdate
-        .addActionListener(
-                e->update()
-        );
-
-        btnDelete
-        .addActionListener(
-                e->hapus()
-        );
-
-        btnCari
-        .addActionListener(
-                e->cari()
-        );
-
-        btnClear
-        .addActionListener(
-                e->clear()
-        );
-        
-                                btnKembali.addActionListener(e -> {
-
-    new DashboardView();
-
-    dispose();
-
-});
-
-
+        btnTambah.addActionListener(e->tambah());
+        btnUpdate.addActionListener(e->update());
+        btnDelete.addActionListener(e->hapus());
+        btnCari.addActionListener(e->cari());
+        btnClear.addActionListener(e->clear());
 
         table.addMouseListener(
-
         new MouseAdapter(){
-
-            public void mouseClicked(
-                    MouseEvent e){
-
-                int row=
-                table.getSelectedRow();
-
-                txtId.setText(
-
-                model.getValueAt(
-                        row,
-                        0
-                ).toString()
-
-                );
-
+            public void mouseClicked(MouseEvent e){
+                int row = table.getSelectedRow();
+                txtId.setText(model.getValueAt(row,0).toString());
             }
-
-        }
-
-        );
-
+        });
 
         setVisible(true);
 
